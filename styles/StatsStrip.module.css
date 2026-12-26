@@ -1,0 +1,138 @@
+/* =========================================
+   StatsStrip.module.css — Dubai Home Page
+   ========================================= */
+
+.statsStrip {
+  position: relative;
+  background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 40%, #111111 100%);
+  padding: 60px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* Subtle golden glow blob */
+.bgGlow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Grid — 5 columns on desktop */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+
+/* Divider between items */
+.statItem:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Individual stat */
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 24px;
+  gap: 14px;
+  transition: transform 0.3s ease;
+}
+
+.statItem:hover {
+  transform: translateY(-4px);
+}
+
+/* Icon ring */
+.iconRing {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+  color: #d4af37;
+  font-size: 22px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statItem:hover .iconRing {
+  background: rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+/* Numbers block */
+.statNumbers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.count {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  color: #d4af37;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.statLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+}
+
+/* =====================
+   Responsive — Tablet
+   ===================== */
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .statItem:nth-child(3) {
+    border-right: none;
+  }
+}
+
+/* =====================
+   Responsive — Mobile
+   ===================== */
+@media (max-width: 640px) {
+  .statsStrip {
+    padding: 44px 0;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .statItem:nth-child(2n) {
+    border-right: none;
+  }
+
+  .statItem {
+    padding: 20px 16px;
+  }
+
+  .iconRing {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+}

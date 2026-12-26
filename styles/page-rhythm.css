@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PAGE RHYTHM  ·  Godrej-inspired alignment & flow system
+   Applies globally to normalise containers, section spacing, and
+   section-header style without overriding individual component details.
+═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Global design tokens ────────────────────────────────────────── */
+:root {
+  --pr-max:      1320px;
+  --pr-gutter:   clamp(20px, 4vw, 56px);
+  --pr-edge:     max(var(--pr-gutter), calc((100% - var(--pr-max)) / 2 + var(--pr-gutter)));
+  --pr-pad-y:    clamp(64px, 6.5vw, 88px);
+  --pr-separator: rgba(38, 40, 37, 0.10);
+  --pr-serif:    'Cormorant Garamond', Georgia, serif;
+  --pr-sans:     'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  --pr-ink:      #262825;
+  --pr-copper:   #87654c;
+  --pr-cream:    #f3f0e9;
+  --pr-offwhite: #faf8f3;
+}
+
+/* ── 2. Smooth scroll ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── 3. Godrej-style centered section eyebrow w/ flanking rules ─────── */
+/*
+  Usage: add class="godrej-head" to any eyebrow <span> or <p> to get
+  the Godrej horizontal-rule flanked label treatment.
+*/
+.godrej-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  margin-bottom: 6px !important;
+  color: var(--pr-copper) !important;
+  font-family: var(--pr-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+}
+
+.godrej-head::before,
+.godrej-head::after {
+  content: '';
+  flex: 1 1 0;
+  max-width: 72px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ── 4. Godrej-style centered section title ─────────────────────────── */
+.godrej-title {
+  text-align: center !important;
+  font-family: var(--pr-serif) !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--pr-ink) !important;
+}
+
+/* ── 5. Consistent section separator lines ──────────────────────────── */
+/*
+  Applied to the ProminentLocalities wrapper (white bg section that
+  currently has no top border) to visually separate from the banner.
+*/
+.pr-section-sep {
+  border-top: 1px solid var(--pr-separator) !important;
+}
+
+/* ── 6. ProminentLocalities spacing fix ─────────────────────────────── */
+/*  The prominentLoc grid uses padding: 0 40px which on wide screens
+    means left-edge of cards is offset from all other sections.
+    We normalise it here to use the global gutter. */
+.prominentLoc {
+  padding-left:  var(--pr-gutter) !important;
+  padding-right: var(--pr-gutter) !important;
+  max-width: var(--pr-max) !important;
+  margin: 0 auto !important;
+}
+
+/* ── 7. Light section shared vertical rhythm ────────────────────────── */
+/*
+  Individual section CSS already handles padding via clamp(). This block
+  ensures the Prominent section (which uses a fixed 60px) matches the
+  editorial rhythm of the other sections.
+*/
+.prominentArea {
+  padding-top:    var(--pr-pad-y) !important;
+  padding-bottom: var(--pr-pad-y) !important;
+}
+
+/* ── 8. Hero → first section transition breathing room ──────────────── */
+/*
+  Godrej has NO gap between hero and first section — they flow seamlessly.
+  The LookingFor section already sits flush, so no extra rule needed.
+*/
+
+/* ── 9. WhyDubaiShowcase (dark section) — align padding to rhythm ───── */
+/*
+  This is the one dark section. Give it the same vertical rhythm as
+  the other sections so it sits comfortably in the flow.
+*/
+.whyDubaiShowcaseSection,
+[class*="WhyDubaiShowcase"] [class*="section"] {
+  padding-top:    var(--pr-pad-y) !important;
+  padding-bottom: var(--pr-pad-y) !important;
+}
+
+/* ── 10. Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --pr-pad-y:   clamp(48px, 10vw, 64px);
+    --pr-gutter:  22px;
+  }
+
+  .prominentLoc {
+    padding-left:  var(--pr-gutter) !important;
+    padding-right: var(--pr-gutter) !important;
+  }
+}

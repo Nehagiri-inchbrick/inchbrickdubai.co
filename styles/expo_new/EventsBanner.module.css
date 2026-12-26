@@ -1,0 +1,780 @@
+/* ============================================================
+   EVENTS PAGE — HERO BANNER (HOME-PAGE TYPOGRAPHY ALIGNED)
+   Warm luxury editorial feel matching Home page:
+   • Cormorant Garamond serif titles (font-weight: 500)
+   • Montserrat / Plus Jakarta Sans sans-serif accents
+   • Warm ivory #fff7ec & copper gold #dfb48d
+   ============================================================ */
+
+/* ===== HERO SECTION ===== */
+.bannerHero {
+  position: relative;
+  min-height: 86vh;
+  min-height: 86svh;
+  display: flex;
+  align-items: center;
+  background-color: #211f1c;
+  overflow: hidden;
+  margin-top: 0;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+/* ===== BACKGROUND IMAGE & GRADIENT MASK ===== */
+.bgImageWrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center bottom;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.18) contrast(1.06) brightness(1.04);
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    102deg,
+    rgba(20, 18, 16, 0.94) 0%,
+    rgba(20, 18, 16, 0.86) 30%,
+    rgba(20, 18, 16, 0.62) 48%,
+    rgba(20, 18, 16, 0.24) 68%,
+    rgba(20, 18, 16, 0.08) 85%,
+    transparent 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bgOverlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 48%, rgba(223, 180, 141, 0.16) 0%, transparent 45%),
+    linear-gradient(
+      180deg,
+      rgba(20, 18, 16, 0.42) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(20, 18, 16, 0.65) 100%
+    );
+  pointer-events: none;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: clamp(60px, 8vh, 100px) clamp(24px, 4.5vw, 68px) clamp(50px, 7vh, 80px);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(30px, 4vw, 70px);
+}
+
+/* ============================================================
+   LEFT COLUMN
+   ============================================================ */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+}
+
+/* 1. Live Badge */
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(33, 31, 28, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(223, 180, 141, 0.5);
+  border-radius: 50px;
+  padding: 6px 16px 6px 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 22px;
+  width: fit-content;
+}
+
+.targetWrapper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 247, 236, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.targetRing {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 18, 42, 0.4);
+  animation: ringPulse 2s infinite;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.targetDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d3122a;
+}
+
+.liveBadgeText {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff7ec;
+}
+
+/* 2. Main Headline (Refined Home-Page Style) */
+.headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.8rem, 4.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #fff7ec;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.headlineLine1 {
+  display: block;
+}
+
+.headlineLine2 {
+  display: block;
+  font-style: normal;
+}
+
+.goldEdition {
+  font-style: italic;
+  font-weight: 500;
+  color: #dfb48d;
+}
+
+/* 3. Subtitle */
+.subHeadline {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-weight: 400;
+  color: #f1e6d5;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  letter-spacing: 0.01em;
+}
+
+.luxurySerif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #dfb48d;
+  font-size: 1.18em;
+  padding: 0 4px 0 2px;
+}
+
+/* 4. Three Event Detail Pills */
+.eventPillsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.eventPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(33, 31, 28, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 215, 191, 0.2);
+  border-radius: 40px;
+  padding: 8px 16px;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #fff7ec;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+.pillIcon {
+  color: #dfb48d;
+  font-size: 12px;
+}
+
+/* 5. Action Button & Three Perks Inline */
+.actionPerksRow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.btnVip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: linear-gradient(135deg, #dfb48d 0%, #f1e6d5 50%, #c9986b 100%);
+  color: #211f1c !important;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 50px;
+  border: none;
+  box-shadow: 0 6px 24px rgba(223, 180, 141, 0.35);
+  transition: all 0.28s ease;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.btnVip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(223, 180, 141, 0.55);
+  color: #111 !important;
+}
+
+.btnVip i {
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
+.btnVip:hover i {
+  transform: translateX(4px);
+}
+
+.perksList {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.perkItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 450;
+  color: #f1e6d5;
+  white-space: nowrap;
+}
+
+.perkIcon {
+  color: #dfb48d;
+  font-size: 12px;
+}
+
+/* 6. Subtle Gold Swoosh in the water reflection */
+.swooshWrapper {
+  width: 100%;
+  max-width: 500px;
+  margin-top: 6px;
+}
+
+.swooshSvg {
+  width: 100%;
+  height: 18px;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(223, 180, 141, 0.3));
+}
+
+/* ============================================================
+   RIGHT COLUMN (3D TILTED FRAME & NEXT EVENT)
+   ============================================================ */
+.rightCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.visualStage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding-top: 36px;
+}
+
+/* 3D Tilted Perspective Frame */
+.framePerspectiveWrap {
+  position: relative;
+  perspective: 1200px;
+  width: 100%;
+}
+
+.frameAmbientGlow {
+  position: absolute;
+  inset: -26px;
+  background: radial-gradient(
+    circle at 55% 50%,
+    rgba(223, 180, 141, 0.36) 0%,
+    rgba(198, 147, 99, 0.14) 45%,
+    transparent 72%
+  );
+  filter: blur(24px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.frameBackLayer {
+  position: absolute;
+  inset: 14px -10px -12px 14px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(223, 180, 141, 0.42);
+  background: linear-gradient(135deg, rgba(223, 180, 141, 0.08), transparent);
+  transform: perspective(1200px) rotateY(-14deg) rotateX(4deg) rotateZ(2deg) translateZ(-20px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gold3dFrame {
+  transform: perspective(1200px) rotateY(-14deg) rotateX(4deg) rotateZ(2deg);
+  border: 2.5px solid #dfb48d;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 0 36px rgba(223, 180, 141, 0.42),
+    0 28px 65px rgba(0, 0, 0, 0.68),
+    inset 0 0 18px rgba(223, 180, 141, 0.22);
+  transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s ease;
+  position: relative;
+  z-index: 1;
+  background: #181614;
+}
+
+.gold3dFrame:hover {
+  transform: perspective(1200px) rotateY(-7deg) rotateX(2deg) scale(1.025);
+  box-shadow:
+    0 0 48px rgba(223, 180, 141, 0.62),
+    0 34px 76px rgba(0, 0, 0, 0.78);
+}
+
+.frameInnerImageWrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.frameImg {
+  object-fit: cover;
+  filter: saturate(1.14) contrast(1.05);
+  transition: transform 1.2s ease;
+}
+
+.gold3dFrame:hover .frameImg {
+  transform: scale(1.07);
+}
+
+.frameGlassShine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 38%,
+    rgba(20, 18, 16, 0.25) 70%,
+    rgba(20, 18, 16, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.frameCaptionBar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(24, 22, 20, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(223, 180, 141, 0.35);
+}
+
+.frameCaptionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f1a16;
+  background: linear-gradient(135deg, #dfb48d 0%, #f1e6d5 100%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.frameCaptionText {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff7ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Curved Golden Arrow */
+.curvedArrowWrap {
+  position: absolute;
+  top: -10px;
+  right: 175px;
+  width: 90px;
+  height: 60px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.curvedArrowSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(223, 180, 141, 0.35));
+}
+
+/* Next Event Floating Badge Card */
+.nextEventBox {
+  position: absolute;
+  top: -24px;
+  right: 0;
+  z-index: 5;
+  width: 215px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.nextEventHeader {
+  background: #dfb48d;
+  color: #211f1c;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 10px 10px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+
+.nextEventHeader i {
+  font-size: 10.5px;
+}
+
+.nextEventBody {
+  background: rgba(33, 31, 28, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(223, 180, 141, 0.35);
+  border-radius: 0 14px 14px 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+}
+
+.nextEventBody:hover {
+  background: rgba(45, 42, 38, 0.95);
+  border-color: #dfb48d;
+  transform: translateY(-2px);
+}
+
+.nextEventDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nextEventCity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff7ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nextEventCity i {
+  color: #dfb48d;
+  font-size: 10px;
+}
+
+.nextEventDate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 450;
+  color: #f1e6d5;
+  white-space: nowrap;
+}
+
+.nextEventDate i {
+  color: #dfb48d;
+  font-size: 10px;
+}
+
+.nextEventArrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #211f1c;
+  border: 1px solid rgba(223, 180, 141, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dfb48d;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.nextEventBody:hover .nextEventArrow {
+  background: #dfb48d;
+  color: #211f1c;
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   DEVELOPER RIBBON
+   ============================================================ */
+.developerStrip {
+  background: #ffffff;
+  padding: 24px 20px 28px;
+  border-bottom: 1px solid rgba(38, 40, 37, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.developerContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.stripHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.stripLine {
+  flex: 1;
+  max-width: 110px;
+  height: 1px;
+  background: rgba(135, 101, 76, 0.25);
+}
+
+.stripTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #87654c;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.developerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4.5vw, 56px);
+  flex-wrap: wrap;
+}
+
+.developerLogoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(100%) opacity(0.65);
+  transition: all 0.3s ease;
+  padding: 6px 10px;
+}
+
+.developerLogoItem:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: translateY(-2px);
+}
+
+.developerLogoItem img {
+  max-height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  .heroGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+  }
+
+  .curvedArrowWrap {
+    right: 155px;
+  }
+}
+
+@media (max-width: 992px) {
+  .bannerHero {
+    min-height: auto;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .bgOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 22, 20, 0.88) 0%,
+      rgba(24, 22, 20, 0.97) 100%
+    );
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .leftCol {
+    max-width: 100%;
+  }
+
+  .visualStage {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .gold3dFrame {
+    transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+  }
+
+  .curvedArrowWrap {
+    right: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .headline {
+    font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  }
+
+  .subHeadline {
+    font-size: 0.95rem;
+  }
+
+  .eventPillsRow {
+    gap: 8px;
+  }
+
+  .eventPill {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+
+  .actionPerksRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .btnVip {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .perksList {
+    justify-content: flex-start;
+  }
+
+  .visualStage {
+    max-width: 100%;
+  }
+
+  .curvedArrowWrap {
+    display: none;
+  }
+
+  .nextEventBox {
+    position: static;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .nextEventHeader {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .nextEventBody {
+    border-radius: 0 0 14px 14px;
+  }
+
+  .gold3dFrame {
+    transform: none;
+  }
+
+  .frameInnerImageWrap {
+    height: 220px;
+  }
+
+  .stripTitle {
+    white-space: normal;
+    text-align: center;
+  }
+}

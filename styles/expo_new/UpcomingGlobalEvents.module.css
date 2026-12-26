@@ -1,0 +1,567 @@
+/* ============================================================
+   UPCOMING EXPOS TIMELINE (HOME-PAGE TYPOGRAPHY ALIGNED)
+   Warm luxury editorial feel matching Home page:
+   • Cormorant Garamond serif titles (font-weight: 500)
+   • Montserrat & Inter for metadata & body
+   • Rich dark ink #262825 & warm copper #87654c
+   ============================================================ */
+
+.timelineSection {
+  padding: clamp(48px, 6vh, 72px) 0 clamp(40px, 5vh, 60px);
+  background: #ffffff;
+  color: #262825;
+  position: relative;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+/* ===== COMPACT HEADER ===== */
+.compactHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4.5vh, 48px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(38, 40, 37, 0.08);
+}
+
+.headerLeft {
+  max-width: 640px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #87654c;
+  margin-bottom: 10px;
+}
+
+.kickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #87654c;
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.6; }
+}
+
+.title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #262825;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.title em {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #87654c;
+  padding: 0 4px;
+}
+
+.subtitle {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== COUNTRY FILTER PILLS ===== */
+.countryFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #555555;
+  background: #faf8f3;
+  border: 1px solid rgba(38, 40, 37, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filterBtn:hover {
+  color: #262825;
+  background: #f3f0e9;
+  border-color: rgba(135, 101, 76, 0.35);
+}
+
+.filterBtnActive {
+  background: #262825 !important;
+  color: #fff7ec !important;
+  border-color: #262825 !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(38, 40, 37, 0.15);
+}
+
+.filterBtnLabel {
+  white-space: nowrap;
+}
+
+.filterCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 18px;
+  background: rgba(135, 101, 76, 0.15);
+  color: #87654c;
+}
+
+.filterBtnActive .filterCount {
+  background: #87654c;
+  color: #fff7ec;
+}
+
+/* ============================================================
+   CHRONOLOGICAL TIMELINE TRACK
+   ============================================================ */
+.timelineTrack {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 0;
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 95px 32px 1fr 210px;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  position: relative;
+  padding: 16px 0;
+  transition: all 0.3s ease;
+}
+
+.timelineRowFirst {
+  padding-top: 0;
+}
+
+/* 1. Date Milestone Box */
+.dateBlock {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dateBox {
+  width: 86px;
+  background: #211f1c;
+  border: 1px solid rgba(223, 180, 141, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.dateMonth {
+  display: block;
+  background: #dfb48d;
+  color: #211f1c;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+}
+
+.dateDay {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff7ec;
+  padding: 3px 4px 0;
+  line-height: 1.15;
+  font-feature-settings: "tnum";
+}
+
+.dateYear {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  color: rgba(255, 247, 236, 0.55);
+  padding: 1px 4px 4px;
+  font-weight: 450;
+}
+
+/* 2. Node & Connector Line */
+.nodeColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.nodeDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #dfb48d;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #87654c, 0 0 8px rgba(223, 180, 141, 0.5);
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  flex-shrink: 0;
+}
+
+.nodePulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 180, 141, 0.4);
+  animation: pulseDot 2s infinite;
+}
+
+.nodeLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(135, 101, 76, 0.3) 0%, rgba(135, 101, 76, 0.15) 100%);
+  z-index: 1;
+}
+
+/* 3. Event Card (Clean & Image-Free) */
+.eventCard {
+  background: #faf8f3;
+  border: 1px solid rgba(38, 40, 37, 0.08);
+  border-radius: 16px;
+  padding: 16px 20px;
+  transition: all 0.28s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.timelineRow:hover .eventCard {
+  background: #ffffff;
+  border-color: rgba(135, 101, 76, 0.4);
+  box-shadow: 0 8px 26px rgba(135, 101, 76, 0.08), 0 2px 8px rgba(0, 0, 0, 0.03);
+  transform: translateY(-2px);
+}
+
+.timelineRow:hover .nodeDot {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #87654c, 0 0 12px rgba(223, 180, 141, 0.7);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.locationPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  color: #555555;
+  font-weight: 450;
+}
+
+.flagIcon {
+  font-size: 14px;
+}
+
+.cityText strong {
+  color: #262825;
+  font-weight: 600;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  background: rgba(135, 101, 76, 0.1);
+  color: #87654c;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eventName {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 1.5vw, 1.48rem);
+  font-weight: 600;
+  color: #262825;
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Meta row (Venue, Date, Time) */
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #666666;
+  font-weight: 400;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaItem i {
+  color: #87654c;
+  font-size: 11px;
+}
+
+/* Highlights */
+.highlightsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.highlightTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #555555;
+  background: rgba(38, 40, 37, 0.04);
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.highlightTag i {
+  color: #87654c;
+  font-size: 9px;
+}
+
+/* 4. Action Button Column */
+.actionCol {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.btnVip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #dfb48d 0%, #f1e6d5 50%, #c9986b 100%);
+  color: #211f1c !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 50px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(223, 180, 141, 0.3);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btnVip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(223, 180, 141, 0.5);
+  color: #111 !important;
+}
+
+.btnVip i {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.btnVip:hover i {
+  transform: translateX(4px);
+}
+
+.linkDetails {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #777777 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+  padding: 2px 0;
+}
+
+.linkDetails:hover {
+  color: #87654c !important;
+}
+
+.linkDetails i {
+  font-size: 9px;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 1100px) {
+  .timelineRow {
+    grid-template-columns: 85px 28px 1fr 185px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 992px) {
+  .timelineRow {
+    grid-template-columns: 85px 24px 1fr;
+    gap: 16px;
+  }
+
+  .actionCol {
+    grid-column: 3;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .btnVip {
+    flex: 1;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .compactHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .countryFilters {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .countryFilters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filterBtn {
+    flex-shrink: 0;
+  }
+
+  .timelineRow {
+    grid-template-columns: 18px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .dateBlock {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .dateBox {
+    flex-direction: row;
+    width: auto;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .dateMonth {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .dateDay {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+
+  .dateYear {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  .nodeColumn {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .eventCard {
+    grid-column: 2;
+    padding: 14px 16px;
+  }
+
+  .actionCol {
+    grid-column: 2;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnVip {
+    max-width: 100%;
+    width: 100%;
+  }
+}

@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap');
+
+.mobileAppWrap {
+  display: none;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #f6f4ef;
+  color: #0f1b24;
+  padding-bottom: 84px;
+  min-height: 100vh;
+}
+
+@media (max-width: 767px) {
+  .mobileAppWrap {
+    display: block;
+  }
+}
+
+/* 1. COMPACT APP HERO HEADER */
+.appHero {
+  position: relative;
+  background: #0b111c;
+  color: #f5f2eb;
+  padding: 96px 16px 24px;
+  margin-top: -85px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(11, 17, 28, 0.22);
+}
+
+.appHeroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.appHeroImg {
+  object-fit: cover;
+  object-position: center 40%;
+  filter: brightness(0.62);
+}
+
+.appHeroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 28, 0.72) 0%,
+    rgba(11, 17, 28, 0.86) 65%,
+    rgba(11, 17, 28, 0.96) 100%
+  );
+}
+
+.appHeroInner {
+  position: relative;
+  z-index: 2;
+}
+
+.appBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #d8b580;
+  margin-bottom: 8px;
+}
+
+.appDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d8b580;
+}
+
+.appTitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #f5f2eb;
+  margin: 0 0 14px;
+}
+
+.appTitle em {
+  color: #d8b580;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Search Bar */
+.appSearchForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 181, 128, 0.35);
+  border-radius: 14px;
+  padding: 6px 6px 6px 14px;
+  margin-bottom: 14px;
+}
+
+.appSearchForm i {
+  color: #d8b580;
+  font-size: 13px;
+}
+
+.appSearchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f5f2eb;
+  font-size: 13px;
+  outline: none;
+  min-width: 0;
+}
+
+.appSearchInput::placeholder {
+  color: rgba(245, 242, 235, 0.6);
+}
+
+.appSearchBtn {
+  background: linear-gradient(135deg, #b88b3c 0%, #d8b580 100%);
+  color: #0b111c;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Quick Action Chips */
+.quickChipsRail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.quickChipsRail::-webkit-scrollbar {
+  display: none;
+}
+
+.quickChip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 181, 128, 0.25);
+  color: #f5f2eb !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.quickChip i {
+  color: #d8b580;
+  font-size: 11px;
+}
+
+/* 2. APP SECTIONS */
+.appSection {
+  padding: 20px 16px 4px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0f1b24;
+  margin: 0;
+}
+
+.sectionLink {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9e752f !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Horizontal Snap Carousel */
+.snapRail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.snapRail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Property App Card */
+.propCard {
+  flex: 0 0 76%;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: inherit !important;
+  box-shadow: 0 8px 20px rgba(15, 27, 36, 0.05);
+}
+
+.propMedia {
+  position: relative;
+  height: 150px;
+  background: #0b111c;
+}
+
+.propImg {
+  object-fit: cover;
+}
+
+.propTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(11, 17, 28, 0.85);
+  color: #d8b580;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  letter-spacing: 0.6px;
+}
+
+.propBody {
+  padding: 12px 14px 14px;
+}
+
+.propTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f1b24;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.propLoc {
+  font-size: 11.5px;
+  color: #6b6b76;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.propLoc i {
+  color: #b88b3c;
+}
+
+.propPrice {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #9e752f;
+}
+
+/* Community Mini Cards */
+.areaCard {
+  flex: 0 0 44%;
+  scroll-snap-align: start;
+  position: relative;
+  height: 145px;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none !important;
+  background: #0b111c;
+}
+
+.areaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 28, 0.08) 25%, rgba(11, 17, 28, 0.88) 100%);
+}
+
+.areaName {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  color: #f5f2eb;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Compact Dark-Gold Market Banner */
+.marketWidget {
+  margin: 18px 16px 4px;
+  background: linear-gradient(135deg, #0b111c 0%, #162033 100%);
+  border: 1px solid rgba(216, 181, 128, 0.32);
+  border-radius: 18px;
+  padding: 18px;
+  color: #f5f2eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marketEyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #d8b580;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.marketHeading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+
+.marketSub {
+  font-size: 11.5px;
+  color: rgba(245, 242, 235, 0.7);
+  margin: 0;
+}
+
+.marketBtn {
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, #b88b3c 0%, #d8b580 100%);
+  color: #0b111c !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 50px;
+  text-decoration: none !important;
+}
+
+/* Compact Blog List Rows */
+.blogList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blogRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.16);
+  border-radius: 14px;
+  padding: 10px;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.blogThumb {
+  position: relative;
+  width: 68px;
+  height: 58px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0b111c;
+}
+
+.blogTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f1b24;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blogMeta {
+  font-size: 11px;
+  color: #9e752f;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* Fixed Bottom Native App Tab Bar */
+.bottomTabBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(11, 17, 28, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(216, 181, 128, 0.25);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+.tabItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: rgba(245, 242, 235, 0.7) !important;
+  text-decoration: none !important;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.tabItem i {
+  font-size: 15px;
+}
+
+.tabItemActive {
+  color: #d8b580 !important;
+  font-weight: 600;
+}

@@ -1,0 +1,130 @@
+.triggerRail {
+    position: fixed;
+    z-index: 999;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    width: 48px;
+    padding: 5px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: rgba(12, 16, 18, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(10px);
+    transition: width 0.25s ease, border-radius 0.25s ease, background 0.25s ease;
+  }
+
+  .triggerRail:hover {
+    width: 118px;
+    align-items: stretch;
+    border-radius: 24px;
+    background: rgba(12, 16, 18, 0.94);
+  }
+
+  .railItem {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    transition: width 0.25s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .railItem i {
+    min-width: 36px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .railItem span {
+    display: none;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .triggerRail:hover .railItem {
+    width: 108px;
+  }
+
+  .triggerRail:hover .railItem span {
+    display: block;
+  }
+
+  .railItem:hover {
+    transform: translateX(-2px);
+  }
+
+  .phone {
+    background: rgba(48, 126, 166, 0.18);
+  }
+
+  .whatsapp {
+    background: rgba(39, 174, 96, 0.18);
+  }
+
+  .envelope {
+    background: rgba(211, 170, 92, 0.18);
+  }
+
+  .phone:hover {
+    background: #2f7ea6;
+  }
+
+  .whatsapp:hover {
+    background: #27ae60;
+  }
+
+  .envelope:hover {
+    background: #c8a04f;
+  }
+
+  @media (max-width: 600px) {
+    .triggerRail {
+      top: auto;
+      right: 12px;
+      bottom: 18px;
+      transform: none;
+      width: 44px;
+      padding: 4px;
+    }
+
+    .triggerRail:hover {
+      width: 44px;
+      align-items: center;
+    }
+
+    .triggerRail:hover .railItem {
+      width: 36px;
+    }
+
+    .triggerRail:hover .railItem span {
+      display: none;
+    }
+
+    .railItem,
+    .railItem i {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .triggerRail,
+    .railItem {
+      transition: none;
+    }
+  }

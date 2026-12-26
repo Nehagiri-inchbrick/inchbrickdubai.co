@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+.pageWrapper {
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', Arial, sans-serif;
+  --ink: #0f1b24;
+  --navy: #0b111c;
+  --gold: #b88b3c;
+  --gold-light: #d8b580;
+  --cream: #fcfaf5;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: var(--sans);
+  overflow-x: clip;
+}
+
+/* --- 1. COMPACT MIDNIGHT NAVY HERO --- */
+.heroSection {
+  position: relative;
+  background: var(--navy);
+  color: #f5f2eb;
+  padding: 114px 0 40px;
+  margin-top: -85px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(216, 181, 128, 0.25);
+}
+
+.heroBgMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  object-position: center 45%;
+  filter: brightness(0.68) contrast(1.06);
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(184, 139, 60, 0.2) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(11, 17, 28, 0.76) 0%, rgba(11, 17, 28, 0.88) 70%, rgba(11, 17, 28, 0.97) 100%);
+  z-index: 1;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.heroTextCol {
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.eyebrowDot {
+  display: none;
+}
+
+.mainTitle {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  color: #f5f2eb;
+  margin: 0 0 10px;
+}
+
+.mainTitle em {
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.headerDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(245, 242, 235, 0.74);
+  margin: 0;
+}
+
+/* Search Box inside Hero */
+.heroSearchCol {
+  min-width: 300px;
+  flex: 1;
+  max-width: 410px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 181, 128, 0.32);
+  border-radius: 4px;
+  padding: 9px 14px;
+}
+
+.searchBox i {
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  color: #f5f2eb;
+  font-size: 13.5px;
+  width: 100%;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: rgba(245, 242, 235, 0.55);
+}
+
+/* --- 2. STICKY FILTER STRIP --- */
+.filterStrip {
+  background: rgba(252, 250, 245, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 27, 36, 0.08);
+  position: sticky;
+  top: 70px;
+  z-index: 25;
+  padding: 12px 0;
+}
+
+.filterStripInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.filterPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  border: 1px solid #e2ddd2;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--gold);
+}
+
+.filterBtnActive {
+  background: var(--navy);
+  color: #f5f2eb;
+  border-color: var(--navy);
+}
+
+.resultCount {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5e5a50;
+  letter-spacing: 0.4px;
+}
+
+/* --- 3. MAIN CONTENT & BENTO CARDS --- */
+.contentContainer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.introRichBox {
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.22);
+  border-left: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #3f3f4a;
+}
+
+.spotlightCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: #fff;
+  border: 1px solid #e6e0d4;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 30px rgba(15, 27, 36, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spotlightCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(15, 27, 36, 0.09);
+}
+
+.spotlightMedia {
+  position: relative;
+  min-height: 300px;
+  background: var(--navy);
+}
+
+.spotlightImg {
+  object-fit: cover;
+}
+
+.spotlightBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: #0b111c;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+
+.spotlightBody {
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spotlightMeta {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #9e752f;
+}
+
+.spotlightTitle {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.spotlightDesc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b4b57;
+  margin: 0;
+}
+
+.spotlightLink {
+  align-self: flex-start;
+  margin-top: 6px;
+  background: var(--navy);
+  color: #f5f2eb !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 3px;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.25s ease;
+}
+
+.spotlightLink:hover {
+  background: var(--gold);
+  color: #0b111c !important;
+}
+
+/* Fallback Curated Card */
+.fallbackCard {
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fallbackCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 27, 36, 0.08);
+  border-color: var(--gold);
+}
+
+.fallbackMedia {
+  position: relative;
+  height: 210px;
+  background: var(--navy);
+}
+
+.fallbackBody {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.fallbackTag {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: #9e752f;
+}
+
+.fallbackTitle {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.fallbackDesc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #5e5a50;
+  margin: 0 0 8px;
+  flex: 1;
+}
+
+.fallbackBtn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b111c !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fallbackBtn:hover {
+  color: var(--gold) !important;
+}
+
+/* --- 4. EDITORIAL SIDEBAR --- */
+.editorialSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.knowledgeCard {
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.2);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 27, 36, 0.03);
+}
+
+.knowledgeCard h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.advisoryCard {
+  background: linear-gradient(145deg, #0b111c 0%, #162033 100%);
+  border: 1px solid rgba(216, 181, 128, 0.3);
+  border-radius: 16px;
+  padding: 24px 22px;
+  color: #f5f2eb;
+}
+
+.advisoryEyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.advisoryTitle {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.advisoryDesc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(245, 242, 235, 0.72);
+  margin: 0 0 16px;
+}
+
+.advisoryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #0b111c !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 3px;
+  text-decoration: none !important;
+}
+
+@media (max-width: 991px) {
+  .spotlightCard {
+    grid-template-columns: 1fr;
+  }
+  .spotlightMedia {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .heroSection {
+    padding: 105px 0 32px;
+  }
+  .filterStrip {
+    top: 60px;
+  }
+}

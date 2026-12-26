@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ─── section wrapper ──────────────────────────────────────────── */
+.section {
+    padding: var(--pr-pad-y, clamp(64px, 6.5vw, 88px)) 0;
+    background: #faf8f3;
+    color: #262825;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.wrap {
+    max-width: var(--pr-max, 1320px);
+    margin: 0 auto;
+    padding: 0 var(--pr-gutter, clamp(20px, 4vw, 56px));
+}
+
+/* ─── header row ───────────────────────────────────────────────── */
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.headerRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+/* ─── eyebrow + title ──────────────────────────────────────────── */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    color: #87654c;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: '';
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.8;
+}
+
+.title {
+    max-width: 820px;
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+}
+
+.title span {
+    color: #87654c;
+    font-style: italic;
+}
+
+/* ─── view all link ────────────────────────────────────────────── */
+.viewAll {
+    flex: 0 0 auto;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #262825;
+    color: #262825;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 250ms ease, border-color 250ms ease;
+}
+
+.viewAll i {
+    margin-left: 6px;
+    font-size: 0.72rem;
+}
+
+.viewAll:hover {
+    color: #87654c;
+    border-color: #87654c;
+}
+
+/* ─── arrow controls ───────────────────────────────────────────── */
+.arrows {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.arrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid #262825;
+    background: transparent;
+    color: #262825;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 280ms ease, color 280ms ease, border-color 280ms ease, transform 200ms ease;
+}
+
+.arrowBtn:hover {
+    background: #87654c;
+    border-color: #87654c;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.slideCount {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #87654c;
+    min-width: 52px;
+    text-align: center;
+}
+
+/* ─── 3-column slider grid ─────────────────────────────────────── */
+.sliderGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ─── card ─────────────────────────────────────────────────────── */
+.card {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #e3ddcf;
+    color: #fff;
+    text-decoration: none;
+}
+
+.card:hover {
+    color: #fff;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 600ms ease;
+}
+
+.card:hover .image {
+    transform: scale(1.07);
+}
+
+.shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 18, 15, 0.88) 0%, rgba(20, 18, 15, 0.15) 55%, rgba(20, 18, 15, 0) 100%);
+}
+
+.tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    background: #87654c;
+    color: #fff !important;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.info {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: grid;
+    gap: 6px;
+}
+
+.name {
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.43rem;
+    line-height: 1.2;
+}
+
+.meta {
+    display: grid;
+    gap: 2px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.72rem;
+}
+
+.meta span:first-child {
+    color: #ead3b6;
+    font-weight: 700;
+}
+
+/* ─── dot indicators ───────────────────────────────────────────── */
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #c9bfaf;
+    cursor: pointer;
+    padding: 0;
+    transition: background 300ms ease, transform 300ms ease;
+}
+
+.dotActive {
+    background: #87654c;
+    transform: scale(1.4);
+}
+
+/* ─── responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .sliderGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mobileDragSlider,
+.mobileDots {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 40px 0;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .headerRight {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .arrows,
+    .sliderGrid,
+    .dots {
+        display: none !important;
+    }
+
+    .mobileDragSlider {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 2px 10px;
+    }
+
+    .mobileDragSlider::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mobileCard {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+        aspect-ratio: 4 / 4.6;
+        border-radius: 0;
+        box-shadow: 0 14px 28px rgba(15, 27, 36, 0.14);
+    }
+
+    .mobileDots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .name {
+        font-size: 1.25rem;
+    }
+
+    .info {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+    }
+
+    .arrowBtn {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image {
+        transition: none;
+    }
+}

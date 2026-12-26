@@ -1,0 +1,909 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+/* Opening + scroll-driven hero for the Dubai home page. */
+
+.hero {
+    --gutter: var(--pr-edge, clamp(24px, 5vw, 80px));
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', Arial, sans-serif;
+    position: relative;
+    height: 185vh;
+    height: 185svh;
+    margin-top: 0; /* header is fixed on the home page, so the hero starts at the very top */
+    background: #211f1c;
+    font-family: var(--sans);
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    color: #fff7ec;
+}
+
+/* ---------- Photography ---------- */
+.imageFrame {
+    position: absolute;
+    inset: 0;
+    opacity: var(--hero-presence, 1);
+    will-change: opacity;
+}
+
+.image {
+    object-fit: cover;
+    object-position: 58% 18%;
+}
+
+.nightLayer {
+    position: absolute;
+    inset: 0;
+    opacity: var(--hero-night, 0);
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(23, 24, 23, 0.55), transparent 62%),
+        linear-gradient(0deg, rgba(24, 28, 34, 0.68), transparent 58%, rgba(22, 24, 20, 0.28));
+}
+
+/* ---------- Copy ---------- */
+.layer {
+    position: absolute;
+    inset: 0;
+    max-width: var(--pr-max, 1320px);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--pr-gutter, clamp(20px, 4vw, 56px));
+    pointer-events: none;
+}
+
+.layer > * {
+    pointer-events: auto;
+}
+
+.content {
+    position: absolute;
+    left: var(--pr-gutter, clamp(20px, 4vw, 56px));
+    right: var(--pr-gutter, clamp(20px, 4vw, 56px));
+    bottom: 11%;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 clamp(12px, 2.2vh, 24px);
+    color: #f1e6d5;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+}
+
+.location > span {
+    width: 32px;
+    height: 1px;
+    background: #dfb48d;
+}
+
+.content h1 {
+    margin: 0 0 clamp(18px, 3.4vh, 34px);
+    color: #fff7ec;
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, min(8.6vw, 14.5vh), 10.5rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+}
+
+.content h1 > span {
+    display: block;
+    font-size: 0.6em;
+    letter-spacing: 0.02em;
+}
+
+.content h1 > em {
+    display: block;
+    margin: 3px 0 0 7vw;
+    font-size: 1.28em;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 0.88;
+}
+
+.bottom {
+    display: flex;
+    align-items: flex-end;
+    gap: 38px;
+    margin-top: clamp(18px, 3vh, 30px);
+}
+
+.bottomActions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.bottom p {
+    margin: 0;
+    color: #f3e6d5;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.explore {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #fff7ec;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.explore:hover {
+    color: #fff7ec;
+}
+
+.exploreArrow {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(233, 215, 191, 0.5);
+    border-radius: 50%;
+    font-size: 1.3rem;
+    transition: background 0.25s, color 0.25s;
+}
+
+.explore:hover .exploreArrow {
+    background: #f1e6d5;
+    color: #211f1c;
+}
+
+.advisorCta {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: 1px solid rgba(233, 215, 191, 0.55);
+    border-radius: 999px;
+    color: #fff7ec;
+    background: rgba(31, 28, 24, 0.38);
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.advisorCta:hover {
+    color: #211f1c;
+    background: #f1e6d5;
+    border-color: #f1e6d5;
+    transform: translateY(-1px);
+}
+
+.advisorCta i {
+    color: #d7b781;
+}
+
+.advisorCta:hover i {
+    color: inherit;
+}
+
+.side {
+    display: none;
+    position: absolute;
+    top: 42%;
+    right: 2.7vw;
+    writing-mode: vertical-rl;
+    color: rgba(241, 230, 213, 0.6);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.cue {
+    position: absolute;
+    bottom: 0;
+    left: var(--pr-gutter, clamp(20px, 4vw, 56px));
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cue > span {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+}
+
+.cue > div {
+    width: 1px;
+    height: 58px;
+    overflow: hidden;
+    background: rgba(255, 243, 223, 0.25);
+}
+
+.cue i {
+    display: block;
+    width: 1px;
+    height: 35px;
+    background: #fff3df;
+    animation: scrollCue 2s ease infinite;
+}
+
+@keyframes scrollCue {
+    from {
+        transform: translateY(-40px);
+    }
+
+    to {
+        transform: translateY(65px);
+    }
+}
+
+/* ---------- Closing brand frame (appears as the photo dims into night architecture) ---------- */
+.reframe {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 var(--pr-gutter, clamp(16px, 2.8vw, 40px)) 14%;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    color: #f4ece0;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse 70% 65% at 50% 60%,
+        rgba(20, 18, 15, 0.35) 0%,
+        rgba(17, 16, 14, 0.78) 100%
+    );
+}
+
+.reframeArchitecture {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    width: min(1240px, 96vw);
+    height: auto;
+    max-height: 82vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.92;
+}
+
+.reframeInner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--pr-max, 1440px);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.reframeEyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #dfc08e;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+}
+
+.reframeEyebrow::before,
+.reframeEyebrow::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: rgba(223, 192, 142, 0.55);
+}
+
+.reframe p {
+    margin: 8px 0 6px;
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 8.6vw, 9.8rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0.08em;
+    background: linear-gradient(180deg, #fffaf0 0%, #e4c796 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.reframeIndex {
+    display: block;
+    color: #cdb89b;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+}
+
+/* ---------- Search dock (Luxury Smoked-Glass & Warm Gold) ---------- */
+.searchDock {
+    width: min(860px, 100%);
+}
+
+.searchTabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(18, 17, 15, 0.62);
+    border: 1px solid rgba(223, 180, 141, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.searchTab {
+    padding: 7px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(243, 230, 213, 0.78);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.searchTab:hover {
+    color: #fff7ec;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.searchTabActive,
+.searchTabActive:hover {
+    background: linear-gradient(135deg, #ead1a2 0%, #c89d58 100%);
+    color: #161410;
+    box-shadow: 0 4px 14px rgba(200, 157, 88, 0.35);
+}
+
+.propertySearch {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1fr auto;
+    align-items: center;
+    min-height: 70px;
+    padding: 8px 8px 8px 14px;
+    border: 1px solid rgba(223, 180, 141, 0.32);
+    border-radius: 18px;
+    background: rgba(18, 17, 15, 0.74);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #fff7ec;
+}
+
+.searchField {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 50px;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0 16px 0 8px;
+    border-right: 1px solid rgba(241, 230, 213, 0.14);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.searchField:nth-of-type(3) {
+    border-right: 0;
+}
+
+.fieldIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(217, 185, 141, 0.14);
+    border: 1px solid rgba(217, 185, 141, 0.3);
+    color: #e2be82;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.searchField:hover .fieldIcon {
+    background: rgba(217, 185, 141, 0.24);
+    border-color: rgba(217, 185, 141, 0.55);
+}
+
+.fieldIcon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.fieldBody {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+}
+
+.searchField small {
+    display: block;
+    margin: 0;
+    color: #d7b785;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.searchField select {
+    width: 100%;
+    padding: 0 16px 0 0;
+    border: 0;
+    outline: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    color: #fff7ec;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.searchField select option {
+    background: #1a1815;
+    color: #fff7ec;
+    padding: 10px;
+}
+
+.fieldCaret {
+    position: absolute;
+    right: 16px;
+    top: 56%;
+    transform: translateY(-50%);
+    font-size: 0.62rem;
+    color: rgba(241, 230, 213, 0.55);
+    pointer-events: none;
+}
+
+.searchButton {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 10px 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ecd09c 0%, #c69853 100%);
+    color: #161410;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(198, 152, 83, 0.35);
+    transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.searchButton:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px rgba(198, 152, 83, 0.48);
+}
+
+.searchBtnCircle {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(22, 20, 16, 0.14);
+    color: #161410;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.searchButton:hover .searchBtnCircle {
+    background: #161410;
+    color: #ecd09c;
+}
+
+/* ---------- Entrance ---------- */
+.entrance,
+.skipIntro {
+    --gutter: var(--pr-edge, clamp(24px, 5vw, 80px));
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', Arial, sans-serif;
+    font-family: var(--sans);
+}
+
+.entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eadac5;
+    pointer-events: none;
+    /* No-JS safety: the overlay always retires itself. */
+    animation: entranceRetire 0.01s linear 6s forwards;
+}
+
+@keyframes entranceRetire {
+    to {
+        visibility: hidden;
+    }
+}
+
+.entranceSurface {
+    position: absolute;
+    inset: 0;
+    background: #171d1c;
+}
+
+.entranceSurface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 55%, rgba(177, 128, 80, 0.22), transparent 62%),
+        linear-gradient(90deg, rgba(15, 20, 19, 0.9), rgba(23, 29, 28, 0.4), rgba(15, 20, 19, 0.85)),
+        url('/images/hero-residence-night.jpg') center / cover;
+    opacity: 0.55;
+}
+
+.entranceLight {
+    position: absolute;
+    inset: -40% auto -40% 0;
+    width: 60%;
+    background: linear-gradient(105deg, transparent 30%, rgba(225, 176, 107, 0.1) 47%, rgba(225, 176, 107, 0.2) 49%, transparent 53%);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.entranceIdentity {
+    position: relative;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+}
+
+.entranceIdentity > .eyebrow {
+    margin-bottom: 30px;
+    color: #b4a28a;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+}
+
+.entranceSymbol {
+    display: block;
+    width: 130px;
+    height: 152px;
+    margin: 0 auto 27px;
+}
+
+.entranceName {
+    display: grid;
+    gap: 8px;
+    margin: 0 auto 25px;
+}
+
+.entranceName strong {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 7vw, 5.6rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.17em;
+    padding-left: 0.17em;
+}
+
+.entranceName small {
+    color: #c9b49b;
+    font-size: 0.7rem;
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;
+}
+
+.entranceCaption {
+    color: #baa68d;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+}
+
+.skipIntro {
+    position: fixed;
+    right: var(--gutter, var(--pr-edge, clamp(24px, 5vw, 80px)));
+    bottom: 30px;
+    z-index: 20001;
+    display: flex;
+    gap: 25px;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: #ddccb5;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    animation: entranceRetire 0.01s linear 6s forwards;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1200px) {
+    .side {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    .propertySearch {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        padding: 8px 10px;
+    }
+
+    .searchField:nth-of-type(1),
+    .searchField:nth-of-type(2),
+    .searchField:nth-of-type(3) {
+        border-bottom: 1px solid rgba(241, 230, 213, 0.12);
+    }
+
+    .searchField:nth-of-type(2) {
+        border-right: 0;
+    }
+
+    .searchField:nth-of-type(3) {
+        grid-column: 1 / -1;
+        border-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        --gutter: var(--pr-edge, 16px);
+        height: 145vh;
+        height: 145svh;
+        margin-top: 0;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+    }
+
+    .image {
+        object-position: 72% 50%;
+    }
+
+    .shade {
+        background: linear-gradient(0deg, rgba(12, 23, 22, 0.88), rgba(18, 24, 22, 0.1) 65%, rgba(18, 25, 23, 0.4));
+    }
+
+    .content {
+        bottom: 6%;
+    }
+
+    .location {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+    }
+
+    .content h1 {
+        font-size: clamp(2.4rem, 10.5vw, 3.5rem);
+        margin-bottom: 14px;
+        line-height: 0.96;
+    }
+
+    .content h1 > em {
+        margin-left: 5vw;
+        font-size: 1.25em;
+    }
+
+    .searchDock {
+        width: 100%;
+    }
+
+    .searchTabs {
+        display: flex;
+        width: 100%;
+        padding: 3px;
+        margin-bottom: 8px;
+    }
+
+    .searchTab {
+        flex: 1;
+        padding: 6px 4px;
+        font-size: 0.7rem;
+    }
+
+    .propertySearch {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        min-height: 48px;
+        border-radius: 999px;
+        padding: 4px 4px 4px 10px;
+        gap: 6px;
+        border: 1px solid rgba(223, 180, 141, 0.45);
+        background: rgba(14, 14, 16, 0.82);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .searchField:nth-of-type(1) {
+        border-right: 0;
+        border-bottom: 0;
+        height: 40px;
+        padding: 0 22px 0 4px;
+        gap: 8px;
+    }
+
+    .searchField:nth-of-type(2),
+    .searchField:nth-of-type(3) {
+        display: none;
+    }
+
+    .fieldIcon {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .fieldIcon svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .searchField small {
+        font-size: 0.52rem;
+        letter-spacing: 0.12em;
+    }
+
+    .searchField select {
+        font-size: 0.82rem;
+        padding: 0 14px 0 0;
+    }
+
+    .fieldCaret {
+        right: 6px;
+    }
+
+    .searchButton {
+        grid-column: auto;
+        width: auto;
+        min-height: 40px;
+        padding: 0 18px;
+        margin: 0;
+        border-radius: 999px;
+        font-size: 0.75rem;
+    }
+
+    .bottom {
+        display: block;
+        margin-top: 12px;
+    }
+
+    .bottom p {
+        font-size: 0.8125rem;
+        line-height: 1.45;
+    }
+
+    .bottomActions {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .explore {
+        justify-content: space-between;
+        max-width: 270px;
+        margin-top: 16px;
+    }
+
+    .advisorCta {
+        min-height: 42px;
+        margin-top: 16px;
+        padding: 0 14px;
+        font-size: 0.7rem;
+    }
+
+    .exploreArrow {
+        width: 42px;
+        height: 42px;
+    }
+
+    .cue > div {
+        height: 40px;
+    }
+
+    .reframe {
+        bottom: 20%;
+    }
+
+    .reframe p {
+        font-size: 14vw;
+        margin-top: 20px;
+    }
+
+    .reframeIndex {
+        margin-top: 15px;
+        font-size: 0.6rem !important;
+    }
+
+    .entranceSymbol {
+        width: 104px;
+        height: 125px;
+    }
+
+    .entranceName strong {
+        font-size: 10vw;
+    }
+
+    .entranceCaption {
+        font-size: 0.5625rem;
+        letter-spacing: 0.12em;
+    }
+}
+
+@media (max-height: 700px) and (min-width: 769px) {
+    .content {
+        bottom: 8%;
+    }
+
+    .bottom {
+        display: none;
+    }
+
+    .searchTabs {
+        margin-bottom: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        height: 100vh;
+        height: 100svh;
+        min-height: 620px;
+    }
+
+    .imageFrame {
+        opacity: 1;
+    }
+
+    .nightLayer,
+    .reframe {
+        display: none;
+    }
+
+    .cue i {
+        animation: none;
+    }
+
+    .entrance,
+    .skipIntro {
+        display: none !important;
+    }
+}

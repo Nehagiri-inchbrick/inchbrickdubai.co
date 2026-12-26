@@ -1,0 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ════════════════════════════════════════════════════════════════
+   SECTION (Deep Midnight Navy + Top-Right Night Skyline)
+═══════════════════════════════════════════════════════════════ */
+.section {
+    position: relative;
+    padding: var(--pr-pad-y, clamp(64px, 6.5vw, 88px)) 0;
+    background: #0b111c;
+    color: #f5f2eb;
+    font-family: 'Montserrat', Arial, sans-serif;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Top-Right Illuminated Dubai Night Skyline */
+.skylineBackdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 62%;
+    height: 360px;
+    background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: 68% 42%;
+    background-repeat: no-repeat;
+    filter: brightness(0.78) contrast(1.18) saturate(1.15);
+    opacity: 0.72;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.skylineFade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            #0b111c 0%,
+            #0b111c 42%,
+            rgba(11, 17, 28, 0.82) 56%,
+            rgba(11, 17, 28, 0.25) 78%,
+            rgba(11, 17, 28, 0.45) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(11, 17, 28, 0.15) 0%,
+            rgba(11, 17, 28, 0.35) 240px,
+            #0b111c 350px,
+            #0b111c 100%
+        );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.wrap {
+    position: relative;
+    z-index: 1;
+    max-width: var(--pr-max, 1320px);
+    margin: 0 auto;
+    padding: 0 var(--pr-gutter, clamp(20px, 4vw, 56px));
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   TOP BAR  (Eyebrow + Title + Subtitle on Left | Gold Pill CTA on Right)
+═══════════════════════════════════════════════════════════════ */
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.titleBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 780px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #d8b580;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: #d8b580;
+    flex-shrink: 0;
+}
+
+.title {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.title em {
+    color: #e3a765;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.intro {
+    margin: 6px 0 0;
+    color: rgba(245, 242, 235, 0.84);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.62;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ecd09c 0%, #cfa463 100%);
+    color: #161410 !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}
+
+.cta:hover {
+    filter: brightness(1.06);
+    color: #161410 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.cta i {
+    font-size: 0.74rem;
+    transition: transform 220ms ease;
+}
+
+.cta:hover i {
+    transform: translateX(4px);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   6 CREAM FEATURE CARDS GRID
+═══════════════════════════════════════════════════════════════ */
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 256px;
+    padding: 24px 20px 22px;
+    border-radius: 8px;
+    background: #f6f3eb;
+    color: #141c26;
+    overflow: hidden;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+    transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.38);
+}
+
+.cardIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f5ebd8 0%, #e5cfb0 100%);
+    color: #78542b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+}
+
+.cardIcon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cardTitle {
+    margin: 0 0 12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #121a24;
+    white-space: pre-line;
+    position: relative;
+    z-index: 1;
+}
+
+.cardDesc {
+    margin: 0 0 20px;
+    color: #464e56;
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+}
+
+.cardRule {
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: #b88f50;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.watermarkSvg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 105px;
+    height: 78px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BOTTOM "WHY DUBAI" PERK BAR
+═══════════════════════════════════════════════════════════════ */
+.perkBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 8px;
+}
+
+.perkLineLeft {
+    width: 68px;
+    height: 1px;
+    background: rgba(216, 181, 128, 0.5);
+    flex-shrink: 0;
+}
+
+.perkLineRight {
+    width: 34px;
+    height: 1px;
+    background: rgba(216, 181, 128, 0.5);
+    flex-shrink: 0;
+}
+
+.perkLabel {
+    color: #e4c696;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.perks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+}
+
+.perk {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border: 1px solid rgba(216, 181, 128, 0.45);
+    border-radius: 999px;
+    background: rgba(15, 22, 34, 0.72);
+    color: #f4f1ea !important;
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.perkIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #dfa865;
+    flex-shrink: 0;
+}
+
+.perkIcon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.perk:hover {
+    border-color: #dfa865;
+    background: rgba(223, 168, 101, 0.14);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1200px) {
+    .cardsGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .perks {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .perk {
+        flex: 0 1 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .wrap {
+        gap: 20px;
+    }
+
+    .topBar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .intro br {
+        display: none;
+    }
+
+    .cardsGrid {
+        display: flex;
+        grid-template-columns: unset;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 2px 10px;
+    }
+
+    .cardsGrid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .card {
+        flex: 0 0 72%;
+        scroll-snap-align: start;
+        min-height: 185px;
+        padding: 18px 16px;
+        border-radius: 0;
+    }
+
+    .cardIcon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 12px;
+    }
+
+    .cardTitle {
+        font-size: 1.15rem;
+        margin-bottom: 6px;
+    }
+
+    .cardDesc {
+        margin-bottom: 12px;
+        font-size: 0.72rem;
+    }
+
+    .perkBar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .perks {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 8px;
+        padding-bottom: 4px;
+    }
+
+    .perks::-webkit-scrollbar {
+        display: none;
+    }
+
+    .perk {
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border-radius: 50px;
+        background: rgba(216, 181, 128, 0.1);
+        border: 1px solid rgba(216, 181, 128, 0.25);
+        font-size: 0.72rem;
+    }
+
+    .perkLineLeft,
+    .perkLineRight {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cta,
+    .card,
+    .perk {
+        transition: none;
+    }
+}

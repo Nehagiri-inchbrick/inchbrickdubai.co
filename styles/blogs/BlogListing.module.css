@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Luxury Editorial Blogs Page Styling
+   - Refined typography: elegant, non-overpowering weights
+   - Rich magazine cards and sticky category strip
+   - Responsive layouts across mobile, tablet, and desktop
+   ========================================================================== */
+
+.pageWrapper {
+  background: #fbfbfd;
+  min-height: 100vh;
+  color: #1a1a1a;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. HERO BANNER: Cinematic Dark Skyline + Gold Lighting
+   ========================================================================== */
+.heroBanner {
+  position: relative;
+  background: radial-gradient(circle at 50% 20%, rgba(28, 22, 16, 0.96) 0%, rgba(10, 11, 14, 0.98) 100%), #0c0d11;
+  padding: 80px 0 70px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroSkyline {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/dubai-skyline-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  filter: saturate(1.2) contrast(1.1);
+}
+
+.heroGlow {
+  position: absolute;
+  width: 700px;
+  height: 400px;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(197, 160, 89, 0.22) 0%, rgba(197, 160, 89, 0) 70%);
+  filter: blur(50px);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  background: rgba(197, 160, 89, 0.12);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #e5c378;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.heroBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5a059;
+  box-shadow: 0 0 10px #c5a059;
+}
+
+.heroTitle {
+  font-size: 3rem;
+  font-weight: 600; /* Refined from overly heavy 800 */
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+.heroTitle em {
+  font-style: italic;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  background: linear-gradient(135deg, #f7e2a9 0%, #c5a059 55%, #dfb76c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 4px;
+}
+
+.heroSubtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 660px;
+  margin: 0 auto 32px;
+  font-weight: 400;
+}
+
+/* Glass Search Bar */
+.searchWrapper {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.searchDock {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 6px 8px 6px 18px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  transition: all 0.35s ease;
+}
+
+.searchDock:focus-within {
+  border-color: rgba(197, 160, 89, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(197, 160, 89, 0.18);
+}
+
+.searchIcon {
+  color: #c5a059;
+  font-size: 0.95rem;
+  margin-right: 12px;
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: #ffffff !important;
+  font-size: 0.92rem;
+  padding: 10px 0;
+  box-shadow: none !important;
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.searchBtn {
+  background: linear-gradient(135deg, #c5a059 0%, #a67c2e 100%);
+  color: #0d0e12;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchBtn:hover {
+  background: linear-gradient(135deg, #dfb76c 0%, #b88d37 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.4);
+}
+
+/* ==========================================================================
+   2. CATEGORY FILTER PILL STRIP
+   ========================================================================== */
+.categoryStripWrap {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 14px 0;
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.categoryStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 0;
+}
+
+.categoryStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.catPill {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #555555;
+  background: #f4f5f8;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.catPill:hover {
+  background: #eaecee;
+  color: #111111;
+}
+
+.catPillActive {
+  background: #0d0e12;
+  color: #e5c378 !important;
+  border-color: rgba(197, 160, 89, 0.4);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   3. CONTENT AREA
+   ========================================================================== */
+.contentArea {
+  padding: 45px 0 75px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sectionTitle {
+  font-size: 1.45rem;
+  font-weight: 600; /* Clean & refined */
+  color: #111111;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.sectionTitle span {
+  color: #8e6c1e;
+  font-weight: 600;
+}
+
+.articleCount {
+  font-size: 0.84rem;
+  color: #888888;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. FEATURED ARTICLE CARD (FLAGSHIP DOSSIER)
+   Matches the uploaded reference:
+   - Left side: Full visual image with gold "LATEST PROPERTY" badge & overlaid title
+   - Right side: Solid obsidian background, "★ FEATURED DOSSIER", headline, desc, "READ DOSSIER →"
+   ========================================================================== */
+.featuredCard {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 35px;
+  background: #0f1015;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  text-decoration: none !important;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.35s ease;
+}
+
+.featuredCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
+  border-color: rgba(197, 160, 89, 0.45);
+}
+
+.featuredMedia {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  background: #0d0e12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featuredImg {
+  object-fit: contain !important;
+  object-position: center !important;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featuredCard:hover .featuredImg {
+  transform: scale(1.04);
+}
+
+.featuredTag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #dfb76c;
+  color: #0d0e12;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  z-index: 4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.featuredBody {
+  padding: 38px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #0f1015;
+  color: #ffffff;
+}
+
+.featuredMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #d4af37;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.featuredMeta i {
+  font-size: 0.8rem;
+}
+
+.featuredTitle {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.featuredCard:hover .featuredTitle {
+  color: #f7e2a9;
+}
+
+.featuredDesc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #9ea3b0;
+  margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+  font-weight: 400;
+}
+
+.featuredFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.readMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d4af37;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.featuredCard:hover .readMoreBtn {
+  color: #f7e2a9;
+  gap: 12px;
+}
+
+.readTimeText {
+  color: #6c7280;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   5. BLOG CARDS GRID
+   ========================================================================== */
+.blogGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Empty State */
+.emptyState {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 60px 30px;
+  text-align: center;
+  border: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.emptyStateIcon {
+  font-size: 2.4rem;
+  color: #c5a059;
+  margin-bottom: 14px;
+}
+
+.emptyStateTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.emptyStateDesc {
+  font-size: 0.92rem;
+  color: #777777;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 991px) {
+  .heroTitle {
+    font-size: 2.3rem;
+  }
+
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredMedia {
+    min-height: 250px;
+  }
+
+  .featuredBody {
+    padding: 28px 22px;
+  }
+
+  .categoryStripWrap {
+    top: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    padding: 55px 0 45px;
+  }
+
+  .heroTitle {
+    font-size: 1.95rem;
+  }
+
+  .heroSubtitle {
+    font-size: 0.92rem;
+  }
+
+  .featuredTitle {
+    font-size: 1.35rem;
+  }
+
+  .searchDock {
+    padding: 4px 6px 4px 14px;
+  }
+
+  .searchBtn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}

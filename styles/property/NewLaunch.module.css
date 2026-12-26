@@ -1,0 +1,545 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap');
+
+.pageWrapper {
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', Arial, sans-serif;
+  --ink: #0f1b24;
+  --navy: #0b111c;
+  --gold: #b88b3c;
+  --gold-light: #d8b580;
+  --cream: #fcfaf5;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: var(--sans);
+  overflow-x: clip;
+}
+
+/* 1. COMPACT MIDNIGHT-NAVY SKYLINE HERO */
+.heroSection {
+  position: relative;
+  background: var(--navy);
+  color: #f5f2eb;
+  padding: 112px 0 38px;
+  margin-top: -85px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(216, 181, 128, 0.25);
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.65) contrast(1.06);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(184, 139, 60, 0.22) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(11, 17, 28, 0.74) 0%, rgba(11, 17, 28, 0.9) 70%, rgba(11, 17, 28, 0.98) 100%);
+  z-index: 1;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.heroLeft {
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.eyebrowDot {
+  display: none;
+}
+
+.mainTitle {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  color: #f5f2eb;
+  margin: 0 0 10px;
+}
+
+.mainTitle em {
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.heroDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(245, 242, 235, 0.74);
+  margin: 0;
+}
+
+.heroRight {
+  flex: 1;
+  min-width: 290px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 181, 128, 0.32);
+  border-radius: 4px;
+  padding: 9px 14px;
+}
+
+.searchBox i {
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  color: #f5f2eb;
+  font-size: 13.5px;
+  width: 100%;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: rgba(245, 242, 235, 0.58);
+}
+
+.heroStatsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: rgba(245, 242, 235, 0.72);
+}
+
+.heroStatsRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heroStatsRow i {
+  color: var(--gold-light);
+}
+
+/* 2. STICKY FILTER & SORT BAR */
+.filterBar {
+  background: rgba(252, 250, 245, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 27, 36, 0.08);
+  position: sticky;
+  top: 70px;
+  z-index: 25;
+  padding: 12px 0;
+}
+
+.filterBarInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filterPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filterPills::-webkit-scrollbar {
+  display: none;
+}
+
+.filterBtn {
+  flex: 0 0 auto;
+  border: 1px solid #e2ddd2;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--gold);
+}
+
+.filterBtnActive {
+  background: var(--navy);
+  color: #f5f2eb;
+  border-color: var(--navy);
+}
+
+.filterControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sortSelect {
+  border: 1px solid #e2ddd2;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.mapBtn {
+  border: 1px solid #d5c5a3;
+  background: #fff;
+  color: var(--ink) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 3px;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 3. MAIN CONTENT */
+.contentContainer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 20px 70px;
+}
+
+/* Spotlight Featured Launch */
+.spotlightCard {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.28);
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 32px;
+  box-shadow: 0 16px 40px rgba(15, 27, 36, 0.06);
+}
+
+.spotlightMedia {
+  position: relative;
+  min-height: 320px;
+  background: var(--navy);
+}
+
+.spotlightImg {
+  object-fit: cover;
+}
+
+.spotlightBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: #0b111c;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+
+.spotlightBody {
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spotlightDev {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #9e752f;
+}
+
+.spotlightTitle {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.spotlightDesc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4b4b57;
+  margin: 0;
+}
+
+.specStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(15, 27, 36, 0.08);
+  border-bottom: 1px solid rgba(15, 27, 36, 0.08);
+  font-size: 12.5px;
+  color: #2f2f38;
+}
+
+.specStrip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.specStrip i {
+  color: var(--gold);
+}
+
+.spotlightFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.priceValue {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: #9e752f;
+  line-height: 1;
+}
+
+.priceLabel {
+  font-size: 11px;
+  color: #6b6b76;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.primaryBtn {
+  background: var(--navy);
+  color: #f5f2eb !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 3px;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.25s ease;
+}
+
+.primaryBtn:hover {
+  background: var(--gold);
+  color: #0b111c !important;
+}
+
+/* Project Cards Grid */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.projectCard {
+  background: #fff;
+  border: 1px solid rgba(184, 139, 60, 0.2);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(15, 27, 36, 0.08);
+  border-color: var(--gold);
+}
+
+.cardMedia {
+  position: relative;
+  height: 220px;
+  background: var(--navy);
+}
+
+.cardBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(11, 17, 28, 0.88);
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.cardBody {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cardDev {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: #9e752f;
+}
+
+.cardTitle {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cardLoc {
+  font-size: 12.5px;
+  color: #5e5a50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardLoc i {
+  color: var(--gold);
+}
+
+.cardDesc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5e5a50;
+  margin: 2px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.cardSpecs {
+  display: flex;
+  gap: 12px;
+  font-size: 11.5px;
+  color: #3f3f4a;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 27, 36, 0.08);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cardPrice {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: #9e752f;
+}
+
+.cardLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy) !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardLink:hover {
+  color: var(--gold) !important;
+}
+
+@media (max-width: 991px) {
+  .spotlightCard {
+    grid-template-columns: 1fr;
+  }
+  .projectsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .heroSection {
+    padding: 104px 0 30px;
+  }
+  .filterBar {
+    top: 60px;
+  }
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .spotlightBody {
+    padding: 20px;
+  }
+}

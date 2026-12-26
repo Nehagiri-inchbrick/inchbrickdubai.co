@@ -1,0 +1,632 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ════════════════════════════════════════════════════════════════
+   PROFESSIONAL CORPORATE & SEO FOOTER
+═══════════════════════════════════════════════════════════════ */
+.footerMaster {
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', Arial, sans-serif;
+    --gold: #c9a467;
+    --ink: #0d1219;
+    --text-main: #e8e3d9;
+    --text-muted: rgba(232, 227, 217, 0.62);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    position: relative;
+    background: #0d1219;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    border-top: 2px solid var(--gold);
+}
+
+.wrap {
+    max-width: var(--pr-max, 1320px);
+    margin: 0 auto;
+    padding: 0 var(--pr-gutter, clamp(20px, 4vw, 56px));
+}
+
+/* ════════════════════════════════════════════════════════════════
+   1. TOP CORPORATE BRAND & DIRECT ADVISORY BAR
+═══════════════════════════════════════════════════════════════ */
+.topStrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.brandIntro {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.brandWordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.brandWordmark strong {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.brandWordmark span {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: var(--gold);
+}
+
+.brandDivider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.brandTagline {
+    margin: 0;
+    color: rgba(232, 227, 217, 0.78);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.45;
+    max-width: 420px;
+}
+
+.topMetrics {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.trustChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    background: rgba(201, 164, 103, 0.08);
+    border: 1px solid rgba(201, 164, 103, 0.28);
+    color: #e2c48e;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.consultBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #0d1219 !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.consultBtn:hover {
+    background: #dfc08a;
+    color: #0d1219 !important;
+    transform: translateY(-1px);
+}
+
+.consultBtn i {
+    font-size: 0.7rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   2. PRIMARY 4-COLUMN CORPORATE GRID
+═══════════════════════════════════════════════════════════════ */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr 0.95fr 1.25fr;
+    gap: clamp(28px, 3.5vw, 48px);
+    padding: 44px 44px 0;
+}
+
+.colTitle {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.aboutText {
+    margin: 0 0 18px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 350px;
+}
+
+.contactQuick {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.contactItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main) !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contactItem i {
+    color: var(--gold);
+    font-size: 0.78rem;
+    width: 16px;
+}
+
+.contactItem:hover {
+    color: var(--gold) !important;
+}
+
+.socialRack {
+    display: flex;
+    gap: 8px;
+}
+
+.socItem {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main) !important;
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.socItem:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0d1219 !important;
+}
+
+/* Link Lists */
+.navList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navList a {
+    color: var(--text-muted) !important;
+    font-size: 0.82rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navList a:hover {
+    color: #ffffff !important;
+}
+
+/* Office Blocks */
+.officeCol {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.officeCol .colTitle {
+    margin-bottom: 4px;
+}
+
+.officeBlock {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.officeBadge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(201, 164, 103, 0.14);
+    color: var(--gold);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.officeCity {
+    display: block;
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.locAddr {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3. STRUCTURED SEO DIRECTORY & POPULAR SEARCHES
+═══════════════════════════════════════════════════════════════ */
+.seoSection {
+    padding: 36px 0 32px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.seoHeader {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.seoEyebrow {
+    color: var(--gold);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.seoLine {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.seoGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.seoHeading {
+    margin: 0 0 12px;
+    color: var(--text-main);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.seoList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.seoList a {
+    color: rgba(232, 227, 217, 0.5) !important;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.seoList a:hover {
+    color: var(--gold) !important;
+}
+
+/* Popular Search Keyword Cloud */
+.popularSearches {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.popularLabel {
+    color: var(--text-main);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tagCloud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    flex: 1;
+}
+
+.seoTag {
+    color: rgba(232, 227, 217, 0.5) !important;
+    font-size: 0.72rem;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.seoTag:hover {
+    color: var(--gold) !important;
+}
+
+.tagSep {
+    color: rgba(255, 255, 255, 0.14);
+    font-size: 0.68rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   4. BOTTOM COPYRIGHT & LEGAL BAR
+═══════════════════════════════════════════════════════════════ */
+.footerBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0 24px;
+    font-size: 0.76rem;
+}
+
+.copyright {
+    margin: 0;
+    color: rgba(232, 227, 217, 0.48);
+}
+
+.copyright strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.legalLinks {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legalLinks a {
+    color: rgba(232, 227, 217, 0.52) !important;
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.legalLinks a:hover {
+    color: #ffffff !important;
+}
+
+.legalDot {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .topStrip {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mainGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .seoGrid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .footerMaster {
+        padding-top: 28px;
+    }
+
+    .wrap {
+        padding: 0 16px;
+    }
+
+    .topStrip {
+        padding-bottom: 18px;
+        gap: 14px;
+    }
+
+    .brandIntro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .brandDivider,
+    .brandTagline {
+        display: none;
+    }
+
+    .topMetrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .trustChip,
+    .consultBtn {
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 11px;
+        border-radius: 10px;
+        white-space: nowrap;
+    }
+
+    .mainGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 14px;
+        padding: 20px 0;
+    }
+
+    .aboutCol {
+        grid-column: 1 / -1;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .aboutText {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .contactQuick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-bottom: 10px;
+    }
+
+    .socialRack {
+        gap: 8px;
+    }
+
+    .socItem {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .colTitle {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .navList {
+        gap: 6px;
+    }
+
+    .navList li a {
+        font-size: 12px;
+    }
+
+    .officeCol {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .officeCol .colTitle {
+        grid-column: 1 / -1;
+        margin-bottom: 2px;
+    }
+
+    .officeBlock {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(216, 181, 128, 0.14);
+        margin-bottom: 0;
+    }
+
+    .locAddr {
+        font-size: 11px;
+        line-height: 1.4;
+        margin-bottom: 0;
+    }
+
+    /* SEO Directory: Short 2-column compact grid + pill tags (all keywords visible) */
+    .seoSection {
+        padding: 18px 0;
+    }
+
+    .seoHeader {
+        margin-bottom: 14px;
+    }
+
+    .seoGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 12px;
+    }
+
+    .seoCol {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 10px 11px;
+    }
+
+    .seoHeading {
+        font-size: 11px;
+        margin-bottom: 7px;
+        line-height: 1.3;
+    }
+
+    .seoList {
+        gap: 4px;
+    }
+
+    .seoList li a {
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .popularSearches {
+        margin-top: 14px;
+        padding-top: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .tagCloud {
+        gap: 6px;
+    }
+
+    .tagSep {
+        display: none;
+    }
+
+    .seoTag {
+        font-size: 10.5px;
+        padding: 4px 10px;
+        border-radius: 50px;
+        background: rgba(216, 181, 128, 0.08);
+        border: 1px solid rgba(216, 181, 128, 0.22);
+    }
+
+    .footerBottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding: 14px 0 72px;
+    }
+}

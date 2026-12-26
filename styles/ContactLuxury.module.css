@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.pageWrapper {
+  --ink: #111315;
+  --muted: #989690;
+  --body: #595854;
+  --line: #e5e4df;
+  --surface: #f7f7f5;
+  --card: #ffffff;
+  --gold: #b88b3c;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+
+.contactShell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 1. TOP SPLIT SECTION (NO BANNER) */
+.splitGrid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Left Editorial Column */
+.leftCol {
+  padding-top: 10px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+.heroHeadline {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+.heroHeadlineMuted {
+  display: block;
+  color: #a9a7a1;
+}
+
+.heroLead {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 430px;
+  margin: 0 0 36px;
+}
+
+/* Numbered 01 / 02 / 03 Process Steps */
+.stepsList {
+  border-top: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+
+.stepRow {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stepNum {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.stepText {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body);
+  margin: 0;
+}
+
+.stepText strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Direct Contact Footer in Left Column */
+.directLabel {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.directLinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.directLink {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.directLink:hover {
+  color: var(--gold) !important;
+}
+
+/* Right Form Card */
+.formPanel {
+  background: var(--card);
+  border: 1px solid #ecebe6;
+  border-radius: 20px;
+  padding: 32px 34px;
+  box-shadow: 0 10px 32px rgba(17, 19, 21, 0.04);
+}
+
+/* 2. BOTTOM ADDRESSES & MAP SECTION */
+.bottomSection {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.bottomHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.bottomEyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+.bottomTitle {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 6px 0 0;
+}
+
+.bottomSub {
+  font-size: 14px;
+  color: var(--body);
+  margin: 0;
+}
+
+.officesMapGrid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.officeStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.officeCard {
+  background: var(--card);
+  border: 1px solid #ecebe6;
+  border-radius: 18px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.officeCard:hover {
+  border-color: #cfc8b8;
+  box-shadow: 0 12px 28px rgba(17, 19, 21, 0.05);
+}
+
+.officeCardDark {
+  background: #111315;
+  border-color: #111315;
+  color: #ffffff;
+}
+
+.officeCardDark:hover {
+  border-color: #2c2f34;
+}
+
+.officeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.officeTitleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.officeNum {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.officeCardDark .officeNum {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.officeName {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.officeCardDark .officeName {
+  color: #ffffff;
+}
+
+.officeBadge {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b6860;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.officeCardDark .officeBadge {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.officeAddr {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--body);
+  margin: 0;
+}
+
+.officeCardDark .officeAddr {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.officeMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0efe9;
+  font-size: 13px;
+}
+
+.officeCardDark .officeMetaRow {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.officeMetaRow a {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.officeCardDark .officeMetaRow a {
+  color: #ffffff !important;
+}
+
+.officeMetaRow a:hover {
+  color: var(--gold) !important;
+}
+
+.mapCard {
+  background: var(--card);
+  border: 1px solid #ecebe6;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(17, 19, 21, 0.04);
+}
+
+.mapTopBar {
+  padding: 16px 22px;
+  border-bottom: 1px solid #f0efe9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mapBarTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mapDirectionsLink {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+
+.mapDirectionsLink:hover {
+  color: var(--gold) !important;
+}
+
+.mapContainer {
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+}
+
+@media (max-width: 991px) {
+  .splitGrid,
+  .officesMapGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pageWrapper {
+    padding-top: 20px;
+    padding-bottom: 52px;
+  }
+  .formPanel {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .metaRow {
+    margin-bottom: 20px;
+  }
+}

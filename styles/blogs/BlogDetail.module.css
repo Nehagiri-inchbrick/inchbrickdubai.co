@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Modern Magazine Blog Detail Page Styling
+   Matches the uploaded reference layout:
+   - Clean, light, professional magazine aesthetic
+   - In-content title, category badge, author row, and cover image
+   - Clean readable typography & social share bar
+   - Distinct cards for Author, Comments, and Navigation
+   ========================================================================== */
+
+.pageWrapper {
+  background: #f8f9fa;
+  min-height: 100vh;
+  color: #1a1a1a;
+  padding: 30px 0 70px;
+}
+
+/* Breadcrumb nav */
+.breadcrumbNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #777777;
+  margin-bottom: 24px;
+}
+
+.breadcrumbLink {
+  color: #555555;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbLink:hover {
+  color: #8e6c1e;
+}
+
+.breadcrumbSep {
+  color: #cccccc;
+  font-size: 0.75rem;
+}
+
+.breadcrumbCurrent {
+  color: #111111;
+  font-weight: 600;
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mainLayoutRow {
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 15px 0 50px;
+  }
+}

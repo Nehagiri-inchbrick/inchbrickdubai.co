@@ -1,0 +1,336 @@
+/* ==========================================================================
+   ABOUT PAGE - CREATIVE LUXURY DESIGN
+   ========================================================================== */
+
+.pageWrapper {
+    --brand-gold: #c5a059;
+    --brand-red: #d3122a;
+    --deep-charcoal: #0b0b0e;
+    --off-white: #fdfdfd;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(197, 160, 89, 0.2);
+
+    background: var(--off-white);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+/* --- 1. IMMERSIVE HERO --- */
+.heroSection {
+    min-height: 40vh;
+    background: var(--deep-charcoal);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-top: -85px;
+    padding-top: 100px;
+    overflow: hidden;
+}
+
+.heroBackground {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.heroImage {
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1);
+}
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, var(--deep-charcoal) 100%);
+    z-index: 2;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 1000px;
+    padding: 0 20px;
+}
+
+.subBadge {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid var(--brand-gold);
+    color: var(--brand-gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.mainTitle {
+    font-size: clamp(32px, 6vw, 60px);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.mainTitle span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--brand-gold);
+}
+
+.headerDesc {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* --- 2. THE HERITAGE SECTION (STORY) --- */
+.storySection {
+    padding: 40px 0;
+    background: #fff;
+}
+
+.overlapGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.imageBox {
+    position: relative;
+    padding: 20px;
+}
+
+.mainImg {
+    border-radius: 4px;
+    box-shadow: 30px 30px 0px var(--brand-gold);
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.imageBox:hover .mainImg {
+    transform: translate(-10px, -10px);
+}
+
+.metaTag {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: var(--deep-charcoal);
+    color: #fff;
+    padding: 40px;
+    border-radius: 4px;
+}
+
+.metaNum {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--brand-gold);
+    display: block;
+    line-height: 1;
+}
+
+.metaText {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.textSide h2 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--deep-charcoal);
+}
+
+.contentBody {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.contentBody p {
+    margin-bottom: 20px;
+}
+
+.contentBody b {
+    color: var(--brand-red);
+}
+
+/* --- 3. BENTO CORE VALUES --- */
+.valuesWrapper {
+    padding: 40px 0;
+    background: var(--deep-charcoal);
+    color: #fff;
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sectionHeader h3 {
+    font-size: 48px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.moduleGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.moduleCard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    padding: 25px 20px;
+    border-radius: 4px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.moduleCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 0;
+    background: var(--brand-gold);
+    transition: height 0.4s ease;
+}
+
+.moduleCard:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-10px);
+}
+
+.moduleCard:hover::before {
+    height: 100%;
+}
+
+.iconCircle {
+    width: 60px;
+    height: 60px;
+    background: rgba(197, 160, 89, 0.1);
+    color: var(--brand-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+}
+
+.moduleTitle {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--brand-gold);
+}
+
+.moduleDesc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- 4. TECHNOLOGY STRATEGY --- */
+.strategyArea {
+    padding: 40px 0;
+    background: #fff;
+}
+
+.strategyFlex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.stratText .sectionHeader {
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.stratImg {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.stratImg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 20px solid rgba(197, 160, 89, 0.1);
+    pointer-events: none;
+}
+
+/* --- 5. CTA --- */
+.ctaBar {
+    padding: 40px 0;
+    background: var(--brand-gold);
+    text-align: center;
+}
+
+.btnClean {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--deep-charcoal);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    transition: gap 0.3s ease;
+}
+
+.btnClean:hover {
+    gap: 40px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 991px) {
+
+    .overlapGrid,
+    .moduleGrid,
+    .strategyFlex {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .heroSection {
+        min-height: 60vh;
+    }
+
+    .mainTitle {
+        font-size: 50px;
+    }
+
+    .metaTag {
+        position: static;
+        margin-top: 20px;
+        display: inline-block;
+    }
+
+    .imageBox {
+        padding: 0;
+    }
+
+    .mainImg {
+        box-shadow: 15px 15px 0px var(--brand-gold);
+    }
+}

@@ -1,0 +1,246 @@
+/* =========================================
+   HowItWorks.module.css — Dubai Home Page
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+.howSection {
+  position: relative;
+  background: #f8f4ef;
+  padding: 90px 0 80px;
+  overflow: hidden;
+}
+
+/* Watermark background word */
+.bgDeco {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgWord {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(80px, 14vw, 180px);
+  font-weight: 900;
+  color: rgba(212, 175, 55, 0.06);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* =====================
+   Header
+   ===================== */
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.title span {
+  color: #d4af37;
+  position: relative;
+}
+
+.title span::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  border-radius: 2px;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* =====================
+   Steps Row
+   ===================== */
+.stepsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =====================
+   Individual Step Card
+   ===================== */
+.stepCard {
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.55s ease var(--delay), transform 0.55s ease var(--delay);
+}
+
+.inView .stepCard {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Connector arrow — positioned between cards */
+.connector {
+  position: absolute;
+  top: 38px;
+  right: -16px;
+  z-index: 5;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connector i {
+  font-size: 14px;
+  color: #d4af37;
+  opacity: 0.5;
+}
+
+/* Card inner */
+.cardInner {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 28px 32px;
+  height: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  cursor: default;
+}
+
+.cardInner:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(212, 175, 55, 0.12), 0 8px 20px rgba(0, 0, 0, 0.07);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+/* Card top row */
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.stepNumber {
+  font-family: 'Outfit', sans-serif;
+  font-size: 44px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(212, 175, 55, 0.25);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.iconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d4af37 0%, #b8891e 100%);
+  color: #fff;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Step title */
+.stepTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* Step description */
+.stepDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: #777;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* =====================
+   Responsive — Tablet
+   ===================== */
+@media (max-width: 1024px) {
+  .stepsRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .connector {
+    display: none;
+  }
+}
+
+/* =====================
+   Responsive — Mobile
+   ===================== */
+@media (max-width: 580px) {
+  .howSection {
+    padding: 64px 0 56px;
+  }
+
+  .stepsRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cardInner {
+    padding: 28px 22px 24px;
+  }
+
+  .stepNumber {
+    font-size: 36px;
+  }
+
+  .iconBox {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+}
