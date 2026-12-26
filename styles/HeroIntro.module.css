@@ -148,13 +148,13 @@
     display: flex;
     align-items: center;
     gap: 22px;
-    color: #fff7ec;
+    color: #fff7ec !important;
     font-size: 0.875rem;
-    text-decoration: none;
+    text-decoration: none !important;
 }
 
 .explore:hover {
-    color: #fff7ec;
+    color: #fff7ec !important;
 }
 
 .exploreArrow {
@@ -164,6 +164,7 @@
     place-items: center;
     border: 1px solid rgba(233, 215, 191, 0.5);
     border-radius: 50%;
+    color: #fff7ec !important;
     font-size: 1.3rem;
     transition: background 0.25s, color 0.25s;
 }
@@ -182,16 +183,16 @@
     padding: 0 17px;
     border: 1px solid rgba(233, 215, 191, 0.55);
     border-radius: 999px;
-    color: #fff7ec;
+    color: #fff7ec !important;
     background: rgba(31, 28, 24, 0.38);
     font-size: 0.76rem;
     font-weight: 650;
-    text-decoration: none;
+    text-decoration: none !important;
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .advisorCta:hover {
-    color: #211f1c;
+    color: #211f1c !important;
     background: #f1e6d5;
     border-color: #f1e6d5;
     transform: translateY(-1px);
@@ -803,7 +804,7 @@
     }
 
     .bottom {
-        display: block;
+        display: block !important;
         margin-top: 12px;
     }
 
@@ -813,26 +814,36 @@
     }
 
     .bottomActions {
-        flex-wrap: wrap;
-        gap: 12px 18px;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        width: 100%;
     }
 
     .explore {
-        justify-content: space-between;
-        max-width: 270px;
-        margin-top: 16px;
+        justify-content: flex-start;
+        gap: 8px;
+        max-width: none;
+        margin-top: 0;
+        font-size: 0.78rem;
+        white-space: nowrap;
     }
 
     .advisorCta {
-        min-height: 42px;
-        margin-top: 16px;
-        padding: 0 14px;
-        font-size: 0.7rem;
+        min-height: 38px;
+        margin-top: 0;
+        padding: 0 13px;
+        font-size: 0.72rem;
+        flex-shrink: 0;
     }
 
     .exploreArrow {
-        width: 42px;
-        height: 42px;
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
     }
 
     .cue > div {
@@ -871,10 +882,6 @@
 @media (max-height: 700px) and (min-width: 769px) {
     .content {
         bottom: 8%;
-    }
-
-    .bottom {
-        display: none;
     }
 
     .searchTabs {
