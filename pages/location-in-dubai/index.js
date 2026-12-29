@@ -4,64 +4,12 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import Website from '../layouts/website';
 import API_URLS from '@/config/apiconfig';
-import LocationCard from '@/components/website/common/LocationCard';
 import { fetchData, fetchWebsitePage } from '@/config/fetchApi';
 import { imageKitLoader } from '@/helper/Helper';
 import styles from '@/styles/LocationDirectory.module.css';
 
 const LatestBlog = dynamic(() => import('@/components/website/blogs/LatestBlog'));
 const LatestProperty = dynamic(() => import('@/components/website/property/LatestProperty'));
-
-const CURATED_COMMUNITIES = [
-  {
-    name: 'Downtown Dubai',
-    slug: 'downtown-dubai',
-    category: 'Downtown & Urban',
-    shortDesc: 'Home to Burj Khalifa, Dubai Mall, and ultra-prime branded residences with strong capital appreciation.',
-    image: '/images/dubai-skyline-bg.jpg',
-    rating: 4.9,
-  },
-  {
-    name: 'Palm Jumeirah',
-    slug: 'palm-jumeirah',
-    category: 'Waterfront',
-    shortDesc: 'Iconic man-made island offering private beachfront villas, resort living, and trophy penthouses.',
-    image: '/images/dubai-frame-expo.jpg',
-    rating: 4.9,
-  },
-  {
-    name: 'Dubai Marina',
-    slug: 'dubai-marina',
-    category: 'Waterfront',
-    shortDesc: 'Vibrant waterfront promenade with high-yield luxury apartments, yacht clubs, and metro access.',
-    image: '/images/market-skyline.jpg',
-    rating: 4.8,
-  },
-  {
-    name: 'Business Bay',
-    slug: 'business-bay',
-    category: 'Downtown & Urban',
-    shortDesc: 'Dubai’s central commercial & canal-front residential hub prized by executives and short-term rental investors.',
-    image: '/images/banner.jpg',
-    rating: 4.7,
-  },
-  {
-    name: 'Dubai Hills Estate',
-    slug: 'dubai-hills-estate',
-    category: 'Family & Golf',
-    shortDesc: 'Lush 18-hole championship golf community featuring modern villas, townhouses, and Dubai Hills Mall.',
-    image: '/images/hero-residence-night.jpg',
-    rating: 4.8,
-  },
-  {
-    name: 'Dubai Creek Harbour',
-    slug: 'dubai-creek-harbour',
-    category: 'Waterfront',
-    shortDesc: 'Next-generation waterfront master community overlooking the historic creek and Downtown skyline.',
-    image: '/images/events-hero-banner.jpg',
-    rating: 4.8,
-  },
-];
 
 const LIFESTYLE_FILTERS = ['ALL', 'Waterfront', 'Downtown & Urban', 'Family & Golf'];
 
@@ -84,15 +32,13 @@ const Index = ({ location, locationPage, meta }) => {
     () => (Array.isArray(location?.data) ? location.data : []),
     [location?.data]
   );
-  const hasApiData = apiLocations.length > 0;
 
   const sourceList = useMemo(() => {
-    const base = hasApiData ? apiLocations : CURATED_COMMUNITIES;
-    return base.map((item) => ({
+    return apiLocations.map((item) => ({
       ...item,
-      _category: item.category || inferCategory(item),
+      _category: inferCategory(item),
     }));
-  }, [hasApiData, apiLocations]);
+  }, [apiLocations]);
 
   const filteredList = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -112,7 +58,7 @@ const Index = ({ location, locationPage, meta }) => {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* 1. COMPACT MIDNIGHT NAVY HERO */}
+      {/* 1. MIDNIGHT-NAVY SKYLINE HERO */}
       <header className={styles.heroSection}>
         <div className={styles.heroBgMedia}>
           <Image
@@ -128,10 +74,7 @@ const Index = ({ location, locationPage, meta }) => {
 
         <div className={styles.heroInner}>
           <div className={styles.heroTextCol}>
-            <span className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} />
-              Dubai Community Atlas
-            </span>
+            <span className={styles.eyebrow}>Dubai Community Atlas</span>
             <h1 className={styles.mainTitle}>
               {locationPage?.title ? (
                 locationPage.title
@@ -194,86 +137,98 @@ const Index = ({ location, locationPage, meta }) => {
               />
             )}
 
-            {/* Spotlight #1 Community */}
+            {/* Flagship Dark Spotlight #1 */}
             {spotlightItem && (
               <article className={styles.spotlightCard}>
                 <div className={styles.spotlightMedia}>
                   <span className={styles.spotlightBadge}>Featured District</span>
-                  {hasApiData && spotlightItem.thumbnail ? (
-                    <Image
-                      loader={imageKitLoader}
-                      src={spotlightItem.thumbnail}
-                      alt={spotlightItem.name}
-                      fill
-                      sizes="(max-width: 991px) 100vw, 45vw"
-                      className={styles.spotlightImg}
-                    />
-                  ) : (
-                    <Image
-                      src={spotlightItem.image || '/images/dubai-skyline-bg.jpg'}
-                      alt={spotlightItem.name}
-                      fill
-                      sizes="(max-width: 991px) 100vw, 45vw"
-                      className={styles.spotlightImg}
-                    />
-                  )}
+                  <Image
+                    src={
+                      spotlightItem.thumbnail
+                        ? imageKitLoader({ src: spotlightItem.thumbnail, width: 1000, quality: 80 })
+                        : '/images/dubai-skyline-bg.jpg'
+                    }
+                    alt={spotlightItem.name}
+                    fill
+                    sizes="(max-width: 991px) 100vw, 45vw"
+                    className={styles.spotlightImg}
+                  />
                 </div>
 
                 <div className={styles.spotlightBody}>
-                  <span className={styles.spotlightMeta}>
-                    {spotlightItem._category} • Dubai, UAE
-                  </span>
+                  <div className={styles.spotlightMetaRow}>
+                    <span className={styles.spotlightMeta}>
+                      {spotlightItem._category} • {spotlightItem.state || 'Dubai'}
+                    </span>
+                    <span className={styles.spotlightIndex}>01</span>
+                  </div>
                   <h2 className={styles.spotlightTitle}>{spotlightItem.name}</h2>
                   <p className={styles.spotlightDesc}>
                     {spotlightItem.shortDesc ||
                       'Explore luxury residences, ROI potential, and upcoming launches in this prime Dubai community.'}
                   </p>
-                  <Link href={`/location-in-dubai/${spotlightItem.slug}`} className={styles.spotlightLink}>
-                    <span>Explore {spotlightItem.name}</span>
-                    <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                  </Link>
+                  <div className={styles.spotlightFooter}>
+                    <span className={styles.ratingChip}>
+                      <i className="fa-solid fa-star" aria-hidden="true" />{' '}
+                      {Number(spotlightItem.rating) > 0 ? Number(spotlightItem.rating).toFixed(1) : '4.9'} Community
+                    </span>
+                    <Link href={`/location-in-dubai/${spotlightItem.slug}`} className={styles.spotlightLink}>
+                      <span>Explore {spotlightItem.name}</span>
+                      <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             )}
 
-            {/* Community Grid */}
-            <div className="row g-4">
-              {gridItems.length > 0 ? (
-                gridItems.map((item, index) => (
-                  <div className="col-md-6" key={item.slug || index}>
-                    {hasApiData ? (
-                      <LocationCard item={item} />
-                    ) : (
-                      <article className={styles.fallbackCard}>
-                        <div className={styles.fallbackMedia}>
-                          <Image
-                            src={item.image}
-                            alt={item.name}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 35vw"
-                            className={styles.spotlightImg}
-                          />
+            {/* Portrait Editorial Community Grid */}
+            {gridItems.length > 0 ? (
+              <div className={styles.districtGrid}>
+                {gridItems.map((item, idx) => {
+                  const displayNum = String(spotlightItem ? idx + 2 : idx + 1).padStart(2, '0');
+                  return (
+                    <Link
+                      href={`/location-in-dubai/${item.slug}`}
+                      className={styles.districtCard}
+                      key={item.slug || idx}
+                    >
+                      <Image
+                        src={
+                          item.thumbnail
+                            ? imageKitLoader({ src: item.thumbnail, width: 800, quality: 75 })
+                            : '/images/dubai-skyline-bg.jpg'
+                        }
+                        alt={item.name}
+                        fill
+                        sizes="(max-width: 767px) 100vw, 40vw"
+                        className={styles.districtImg}
+                      />
+                      <div className={styles.districtShade} />
+                      <div className={styles.districtTopBar}>
+                        <span className={styles.districtTag}>{item._category}</span>
+                        <span className={styles.districtNum}>{displayNum}</span>
+                      </div>
+                      <div className={styles.districtContent}>
+                        <h3 className={styles.districtTitle}>{item.name}</h3>
+                        <p className={styles.districtDesc}>{item.shortDesc}</p>
+                        <div className={styles.districtFooter}>
+                          <span>
+                            ★ {Number(item.rating) > 0 ? Number(item.rating).toFixed(1) : '4.8'} ·{' '}
+                            {item.state || 'Dubai'}
+                          </span>
+                          <span>Discover →</span>
                         </div>
-                        <div className={styles.fallbackBody}>
-                          <span className={styles.fallbackTag}>{item._category}</span>
-                          <h3 className={styles.fallbackTitle}>{item.name}</h3>
-                          <p className={styles.fallbackDesc}>{item.shortDesc}</p>
-                          <Link href={`/location-in-dubai/${item.slug}`} className={styles.fallbackBtn}>
-                            <span>Discover Community</span>
-                            <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                          </Link>
-                        </div>
-                      </article>
-                    )}
-                  </div>
-                ))
-              ) : !spotlightItem ? (
-                <div className="col-12 text-center py-5">
-                  <h3>No communities match your search</h3>
-                  <p className="text-muted">Try clearing the filter or searching another Dubai district.</p>
-                </div>
-              ) : null}
-            </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : !spotlightItem ? (
+              <div className="text-center py-5">
+                <h3>No communities found</h3>
+                <p className="text-muted">Try clearing the filter or searching another Dubai district.</p>
+              </div>
+            ) : null}
           </div>
 
           <div className="col-lg-3">
