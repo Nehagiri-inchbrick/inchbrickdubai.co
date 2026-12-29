@@ -108,15 +108,9 @@ function Navbar() {
         <div className={styles.navContent} id="site-menu">
           <nav aria-label="Primary" style={{ display: "contents" }}>
             <ul className={styles.navbar_nav}>
-              <li className={styles.nav_item}>
-                <Link
-                  href="/"
-                  className={`${styles.nav_link} ${router.pathname === "/" ? styles.active : ""}`}
-                  onClick={() => setMenuIcon(false)}
-                >
-                  Home
-                </Link>
-              </li>
+              {navLink("/buy-property-in-dubai", "Buy")}
+              {navLink("/rent-properties-in-dubai", "Rent")}
+              {navLink("/sell-property-in-dubai", "Sell")}
               {navLink("/events", `Expo ${new Date().getFullYear()}`)}
               {navLink("/investment-opportunities", "Invest")}
               {getVal("new_launch") !== "true" && navLink("/new-launch-projects", "New Launch")}
@@ -125,27 +119,16 @@ function Navbar() {
           </nav>
 
           <div className={styles.navRight}>
-            <div className={styles.account}>
-              {user ? (
-                <>
-                  <Link href="/user/dashboard" prefetch={false} className={styles.btn_login}>
-                    Dashboard
-                  </Link>
-                  <a href="#" className={styles.btn_cta} onClick={(e) => { e.preventDefault(); handleLogout?.(); }}>
-                    Logout
-                  </a>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className={styles.btn_login}>
-                    Login
-                  </Link>
-                  <Link href="/signup" className={styles.btn_cta}>
-                    Sign Up
-                  </Link>
-                </>
-              )}
-            </div>
+            {user && (
+              <div className={styles.account}>
+                <Link href="/user/dashboard" prefetch={false} className={styles.btn_login}>
+                  Dashboard
+                </Link>
+                <a href="#" className={styles.btn_cta} onClick={(e) => { e.preventDefault(); handleLogout?.(); }}>
+                  Logout
+                </a>
+              </div>
+            )}
 
             <div className={styles.utilities}>
               <div className="custom-dropdown">

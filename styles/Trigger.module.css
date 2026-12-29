@@ -1,130 +1,127 @@
 .triggerRail {
-    position: fixed;
-    z-index: 999;
-    top: 50%;
-    right: 16px;
-    transform: translateY(-50%);
-    width: 48px;
-    padding: 5px;
-    border-radius: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    background: rgba(12, 16, 18, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(10px);
-    transition: width 0.25s ease, border-radius 0.25s ease, background 0.25s ease;
-  }
+  position: fixed;
+  z-index: 999;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  background: #0b111c;
+  border: 1px solid rgba(216, 181, 128, 0.34);
+  border-radius: 6px;
+  box-shadow: 0 16px 38px rgba(11, 17, 28, 0.28);
+}
 
-  .triggerRail:hover {
-    width: 118px;
-    align-items: stretch;
-    border-radius: 24px;
-    background: rgba(12, 16, 18, 0.94);
+.railDivider {
+  width: 22px;
+  height: 1px;
+  background: rgba(216, 181, 128, 0.28);
+  margin: 2px 0;
+}
+
+.railItem {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f2eb !important;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.railItem i {
+  font-size: 14px;
+}
+
+.railLabel {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: #0b111c;
+  color: #f5f2eb;
+  border: 1px solid rgba(216, 181, 128, 0.4);
+  padding: 5px 11px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.railItem:hover .railLabel {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.railItem:hover {
+  transform: translateX(-2px);
+}
+
+.phone:hover {
+  background: #0077b6;
+  border-color: #0077b6;
+  color: #ffffff !important;
+}
+
+.whatsapp {
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(37, 211, 102, 0.32);
+}
+
+.whatsapp:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff !important;
+}
+
+.envelope:hover {
+  background: #ea4335;
+  border-color: #ea4335;
+  color: #ffffff !important;
+}
+
+.instagram:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: #dc2743;
+  color: #ffffff !important;
+}
+
+.linkedin:hover {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff !important;
+}
+
+@media (max-width: 767px) {
+  .triggerRail {
+    top: auto;
+    right: 10px;
+    bottom: 68px;
+    transform: none;
+    padding: 6px 5px;
+    gap: 5px;
   }
 
   .railItem {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    flex: 0 0 36px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.06);
-    transition: width 0.25s ease, background 0.2s ease, transform 0.2s ease;
+    width: 34px;
+    height: 34px;
   }
 
-  .railItem i {
-    min-width: 36px;
-    font-size: 15px;
-    text-align: center;
-  }
-
-  .railItem span {
+  .railLabel {
     display: none;
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 700;
   }
-
-  .triggerRail:hover .railItem {
-    width: 108px;
-  }
-
-  .triggerRail:hover .railItem span {
-    display: block;
-  }
-
-  .railItem:hover {
-    transform: translateX(-2px);
-  }
-
-  .phone {
-    background: rgba(48, 126, 166, 0.18);
-  }
-
-  .whatsapp {
-    background: rgba(39, 174, 96, 0.18);
-  }
-
-  .envelope {
-    background: rgba(211, 170, 92, 0.18);
-  }
-
-  .phone:hover {
-    background: #2f7ea6;
-  }
-
-  .whatsapp:hover {
-    background: #27ae60;
-  }
-
-  .envelope:hover {
-    background: #c8a04f;
-  }
-
-  @media (max-width: 600px) {
-    .triggerRail {
-      top: auto;
-      right: 12px;
-      bottom: 18px;
-      transform: none;
-      width: 44px;
-      padding: 4px;
-    }
-
-    .triggerRail:hover {
-      width: 44px;
-      align-items: center;
-    }
-
-    .triggerRail:hover .railItem {
-      width: 36px;
-    }
-
-    .triggerRail:hover .railItem span {
-      display: none;
-    }
-
-    .railItem,
-    .railItem i {
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .triggerRail,
-    .railItem {
-      transition: none;
-    }
-  }
+}

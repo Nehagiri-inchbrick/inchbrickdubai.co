@@ -68,10 +68,10 @@
   opacity: 0.9;
 }
 
-.socialFb { background: #3b5998; }
-.socialTw { background: #1da1f2; }
-.socialIg { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-.socialLi { background: #0077b5; }
+.socialFb { background: #1877f2; }
+.socialTw { background: #0f1419; }
+.socialIg { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.socialLi { background: #0a66c2; }
 
 /* 2. Category Stack */
 .categoryStack {

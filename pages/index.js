@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import { fetchHome } from "@/config/PageApiData";
 import Website from "./layouts/website";
@@ -87,9 +88,22 @@ const HomePropertyShowcase = dynamic(() =>
 );
 
 const Index = ({ homeData, offers, activeEvent }) => {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [mcqQuestion, setMcqQuestion] = useState(null);
   const [showModal, setShowModal] = useState(false);
+
+  // Redirect first-time / unauthenticated visitors to /login unless skipped
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hasSkipped =
+      sessionStorage.getItem("skip_login_gate") === "1" ||
+      localStorage.getItem("skip_login_gate") === "1";
+    const hasToken = Boolean(localStorage.getItem("userToken") || localStorage.getItem("token"));
+    if (!hasSkipped && !hasToken) {
+      router.replace("/login");
+    }
+  }, [router]);
 
   // fetch mcq
   const fetchMcqData = async () => {

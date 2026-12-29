@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import { Form, Formik, Field, ErrorMessage } from 'formik';
 import { LoginSchema } from '@/schema/LoginSchema';
 import { SignUpSchema } from '@/schema/SignUpSchema';
@@ -454,6 +455,7 @@ const leftContent = {
 
 // ─── Main Auth Page ─────────────────────────────────────────────
 const AuthPage = ({ defaultPanel = 'login' }) => {
+  const router = useRouter();
   const [panel, setPanel] = useState(defaultPanel);
   const [loginUsername, setLoginUsername] = useState('');
   const content = leftContent[panel] || leftContent.login;
@@ -461,6 +463,14 @@ const AuthPage = ({ defaultPanel = 'login' }) => {
   const proceedToLogin = username => {
     setLoginUsername(username);
     setPanel('login');
+  };
+
+  const handleSkipToHome = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('skip_login_gate', '1');
+      localStorage.setItem('skip_login_gate', '1');
+    }
+    router.push('/');
   };
 
   return (
@@ -472,7 +482,12 @@ const AuthPage = ({ defaultPanel = 'login' }) => {
       {isLoginPage ? (
         <>
           <header className={styles.loginHeader}>
-            <Link href="/" className={styles.loginBrand}>
+            <button
+              type="button"
+              onClick={handleSkipToHome}
+              className={styles.loginBrand}
+              style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer' }}
+            >
               <Image
                 src="/images/logo.png"
                 alt="Inch & Brick Realty"
@@ -481,8 +496,15 @@ const AuthPage = ({ defaultPanel = 'login' }) => {
                 priority
                 className={styles.loginBrandLogo}
               />
-            </Link>
-            <Link href="/" className={styles.backToSite}>Back to website</Link>
+            </button>
+            <button
+              type="button"
+              onClick={handleSkipToHome}
+              className={styles.backToSite}
+              style={{ cursor: 'pointer' }}
+            >
+              Skip to Home Page →
+            </button>
           </header>
 
           <main className={styles.loginMain}>
