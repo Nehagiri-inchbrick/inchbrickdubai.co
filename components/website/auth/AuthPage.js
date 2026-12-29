@@ -59,34 +59,45 @@ const MobileLoginSchema = Yup.object({
     }),
 });
 
+const EmailAndPhoneLoginSchema = Yup.object({
+  email: Yup.string()
+    .email('Please enter a valid email address')
+    .required('Email is required'),
+  phone: Yup.string()
+    .nullable()
+    .test('optional-phone', 'Please enter a valid phone number', value => {
+      if (!value || !value.trim()) return true;
+      const digits = value.replace(/\D/g, '');
+      return digits.length >= 7 && digits.length <= 15;
+    }),
+  password: Yup.string().required('Please enter your password'),
+});
+
 // ─── Panel: Login ───────────────────────────────────────────────
 const LoginForm = ({ setPanel, initialUsername = '', showSignupPrompt = false }) => {
   const { handleAuth } = useAuth();
   const [showPass, setShowPass] = useState(false);
   const [googleAuthNotice, setGoogleAuthNotice] = useState('');
-  const [loginNotice, setLoginNotice] = useState('');
-  const [loginMethod, setLoginMethod] = useState(initialUsername.includes('@') ? 'email' : 'mobile');
-  const [, setDialCode] = useState('+91');
+  const [dialCode, setDialCode] = useState('+971');
 
   useEffect(() => {
     return mobileInput('login-mobile', setDialCode);
   }, []);
 
   const handleGoogleLogin = () => {
-    setGoogleAuthNotice('Google sign-in is not configured yet. Please use your email or mobile number.');
+    setGoogleAuthNotice('Google sign-in is not configured yet. Please use your email to sign in.');
   };
 
   const handleSubmit = async (value, action) => {
-    if (loginMethod === 'mobile') {
-      setLoginNotice('Mobile OTP sign-in is not available yet. Please use email to sign in.');
-      return;
-    }
-
     try {
       const res = await fetch(API_URLS.USER, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...value, username: value.username.trim() }),
+        body: JSON.stringify({
+          username: value.email.trim(),
+          phone: value.phone ? `${dialCode}${value.phone.trim()}` : '',
+          password: value.password,
+        }),
       }).then(r => r.json());
       if (res.status === true) {
         action.resetForm();
@@ -94,7 +105,9 @@ const LoginForm = ({ setPanel, initialUsername = '', showSignupPrompt = false })
       } else {
         if (typeof toastr !== 'undefined') toastr.error(res.message);
       }
-    } catch (err) { console.error(err); }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -102,103 +115,71 @@ const LoginForm = ({ setPanel, initialUsername = '', showSignupPrompt = false })
       <div className={styles.accessHeading}>
         <span>Member access</span>
         <h2>Welcome back</h2>
-        <p>Continue where you left off</p>
+        <p>Sign in with your email (required) and optional phone</p>
       </div>
 
       <Formik
         enableReinitialize
-        initialValues={{ username: initialUsername, password: '' }}
+        initialValues={{
+          email: initialUsername.includes('@') ? initialUsername : '',
+          phone: !initialUsername.includes('@') ? initialUsername : '',
+          password: '',
+        }}
         onSubmit={handleSubmit}
-        validationSchema={loginMethod === 'mobile' ? MobileLoginSchema : LoginSchema}
+        validationSchema={EmailAndPhoneLoginSchema}
       >
-        {({ setFieldValue, values }) => (
-          <Form
-            onKeyDown={event => {
-              if (loginMethod === 'mobile' && event.key === 'Enter') {
-                event.preventDefault();
-                setLoginNotice('Mobile OTP sign-in is not available yet. Please use email to sign in.');
-              }
-            }}
-          >
-            <div className={styles.loginMethodToggle} aria-label="Sign in with">
-              <button
-                type="button"
-                className={loginMethod === 'mobile' ? styles.loginMethodActive : styles.loginMethod}
-                aria-pressed={loginMethod === 'mobile'}
-                onClick={() => {
-                  setLoginMethod('mobile');
-                  setLoginNotice('');
-                  setFieldValue('username', '');
-                  setFieldValue('password', '');
-                }}
-              >
-                Mobile
-              </button>
-              <button
-                type="button"
-                className={loginMethod === 'email' ? styles.loginMethodActive : styles.loginMethod}
-                aria-pressed={loginMethod === 'email'}
-                onClick={() => {
-                  setLoginMethod('email');
-                  setLoginNotice('');
-                  setFieldValue('username', '');
-                  setFieldValue('password', '');
-                }}
-              >
-                Email
-              </button>
-            </div>
-
-            <div className={`${styles.inputGroup} ${styles.mobileInputGroup} ${loginMethod === 'mobile' ? '' : styles.hiddenInputGroup}`}>
-              <label className={styles.mobileInputLabel} htmlFor="login-mobile">Mobile number</label>
-              <Field name="username" id="login-mobile" type="tel" placeholder="Enter mobile number" className={styles.input} />
-              <ErrorMessage name="username" component="div" className={styles.errorText} />
-            </div>
-
-            <div className={`${styles.inputGroup} ${loginMethod === 'email' ? '' : styles.hiddenInputGroup}`}>
+        {() => (
+          <Form>
+            <div className={styles.inputGroup}>
               <i className={`fas fa-envelope ${styles.inputIcon}`} />
-              <Field name="username" type="email" placeholder="Email address" className={styles.input} />
-              <ErrorMessage name="username" component="div" className={styles.errorText} />
+              <Field
+                name="email"
+                type="email"
+                placeholder="Email address *"
+                className={styles.input}
+                required
+              />
+              <ErrorMessage name="email" component="div" className={styles.errorText} />
             </div>
 
-            {loginMethod === 'email' ? (
-              <>
-                <div className={styles.inputGroup}>
-                  <i className={`fas fa-lock ${styles.inputIcon}`} />
-                  <Field name="password" type={showPass ? 'text' : 'password'} placeholder="Password" className={styles.input} />
-                  <button type="button" className={styles.eyeBtn} onClick={() => setShowPass(p => !p)}>
-                    <i className={`fas ${showPass ? 'fa-eye-slash' : 'fa-eye'}`} />
-                  </button>
-                  <ErrorMessage name="password" component="div" className={styles.errorText} />
-                </div>
+            <div className={`${styles.inputGroup} ${styles.mobileInputGroup}`}>
+              <label className={styles.mobileInputLabel} htmlFor="login-mobile">
+                Phone number (optional)
+              </label>
+              <Field
+                name="phone"
+                id="login-mobile"
+                type="tel"
+                placeholder="Phone number (optional)"
+                className={styles.input}
+              />
+              <ErrorMessage name="phone" component="div" className={styles.errorText} />
+            </div>
 
-                <div className={styles.forgotRow}>
-                  <button type="button" className={styles.forgotLink} onClick={() => setPanel('forget')}>
-                    Forgot Password?
-                  </button>
-                </div>
+            <div className={styles.inputGroup}>
+              <i className={`fas fa-lock ${styles.inputIcon}`} />
+              <Field
+                name="password"
+                type={showPass ? 'text' : 'password'}
+                placeholder="Password *"
+                className={styles.input}
+              />
+              <button type="button" className={styles.eyeBtn} onClick={() => setShowPass(p => !p)}>
+                <i className={`fas ${showPass ? 'fa-eye-slash' : 'fa-eye'}`} />
+              </button>
+              <ErrorMessage name="password" component="div" className={styles.errorText} />
+            </div>
 
-                <button type="submit" className={styles.submitBtn}>
-                  <span>Continue to my account</span>
-                  <i className="fas fa-arrow-right" />
-                </button>
-              </>
-            ) : (
-              values.username.replace(/\D/g, '').length >= 7 &&
-              values.username.replace(/\D/g, '').length <= 15 && (
-                <>
-                  <button type="button" className={`${styles.submitBtn} ${styles.disabledOtpButton}`} disabled>
-                    <span>Send OTP</span>
-                    <i className="fas fa-comment-dots" />
-                  </button>
-                  <p className={styles.otpUnavailable}>
-                    OTP sign-in is coming soon. Use email to sign in for now.
-                  </p>
-                </>
-              )
-            )}
+            <div className={styles.forgotRow}>
+              <button type="button" className={styles.forgotLink} onClick={() => setPanel('forget')}>
+                Forgot Password?
+              </button>
+            </div>
 
-            {loginNotice && <p className={styles.otpUnavailable} role="status">{loginNotice}</p>}
+            <button type="submit" className={styles.submitBtn}>
+              <span>Continue to my account</span>
+              <i className="fas fa-arrow-right" />
+            </button>
 
           <div className={styles.authDivider}>or</div>
 
