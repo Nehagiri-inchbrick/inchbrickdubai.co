@@ -8,6 +8,36 @@ import API_URLS from '@/config/apiconfig';
 import { imageKitLoader } from '@/helper/Helper';
 import styles from '@/styles/property/NewLaunch.module.css';
 
+const BUDGET_TIERS = [
+  { id: 'ALL', label: 'All Budgets' },
+  { id: 'UNDER_3M', label: 'Under AED 3M' },
+  { id: '3M_10M', label: 'AED 3M – 10M' },
+  { id: 'ABOVE_10M', label: 'AED 10M+' },
+];
+
+const OFFPLAN_ADVANTAGES = [
+  {
+    num: '01',
+    title: '1% Monthly Plans',
+    desc: 'Flexible construction-linked & post-handover schedules directly with master developers.',
+  },
+  {
+    num: '02',
+    title: '0% Commission',
+    desc: 'Direct developer pricing and priority unit allocation with zero brokerage fees.',
+  },
+  {
+    num: '03',
+    title: 'DLD Escrow Safety',
+    desc: 'Every dirham is safeguarded in Dubai Land Department regulated project escrow accounts.',
+  },
+  {
+    num: '04',
+    title: '10-Year Golden Visa',
+    desc: 'Qualifying launches of AED 2M+ grant renewable UAE residency for you and your family.',
+  },
+];
+
 const formatPrice = (amount) => {
   const num = Number(amount);
   if (!num || isNaN(num)) return 'Price on Request';
@@ -25,6 +55,7 @@ const Index = ({ property, newlaunchPage, meta }) => {
   const [sortOrder, setSortOrder] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [selectedDev, setSelectedDev] = useState('ALL');
+  const [budgetTier, setBudgetTier] = useState('ALL');
 
   const fetchMoreProperties = async (nextPage = 1, reset = false, nextSort = sortOrder, nextSearch = searchInput) => {
     try {
@@ -81,12 +112,20 @@ const Index = ({ property, newlaunchPage, meta }) => {
   }, [propertyData]);
 
   const visibleProjects = useMemo(() => {
-    if (selectedDev === 'ALL') return propertyData;
-    return propertyData.filter((p) => p?.Developer?.name === selectedDev);
-  }, [propertyData, selectedDev]);
+    return propertyData.filter((p) => {
+      const matchesDev = selectedDev === 'ALL' || p?.Developer?.name === selectedDev;
+      if (!matchesDev) return false;
+
+      const amt = Number(p.minAmount) || 0;
+      if (budgetTier === 'UNDER_3M') return amt > 0 && amt < 3000000;
+      if (budgetTier === '3M_10M') return amt >= 3000000 && amt <= 10000000;
+      if (budgetTier === 'ABOVE_10M') return amt > 10000000;
+      return true;
+    });
+  }, [propertyData, selectedDev, budgetTier]);
 
   const spotlight =
-    selectedDev === 'ALL' && !searchInput && visibleProjects.length > 0
+    selectedDev === 'ALL' && budgetTier === 'ALL' && !searchInput && visibleProjects.length > 0
       ? visibleProjects.find((p) => Number(p.is_featured) === 1) || visibleProjects[0]
       : null;
 
@@ -96,7 +135,7 @@ const Index = ({ property, newlaunchPage, meta }) => {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* 1. COMPACT MIDNIGHT-NAVY SKYLINE HERO */}
+      {/* 1. MIDNIGHT-NAVY SKYLINE HERO */}
       <header className={styles.heroSection}>
         <div className={styles.heroBg}>
           <Image
@@ -112,10 +151,7 @@ const Index = ({ property, newlaunchPage, meta }) => {
 
         <div className={styles.heroInner}>
           <div className={styles.heroLeft}>
-            <span className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} />
-              Featured Off-Plan Launches
-            </span>
+            <span className={styles.eyebrow}>2026 Developer Releases</span>
             <h1 className={styles.mainTitle}>
               {newlaunchPage?.title ? (
                 newlaunchPage.title
@@ -126,8 +162,8 @@ const Index = ({ property, newlaunchPage, meta }) => {
               )}
             </h1>
             <p className={styles.heroDesc}>
-              Priority access to Dubai&apos;s newest developer releases with flexible post-handover payment plans
-              and 0% buyer commission.
+              Priority access to Dubai&apos;s newest architectural releases with flexible post-handover payment
+              plans and 0% buyer commission.
             </p>
           </div>
 
@@ -144,7 +180,7 @@ const Index = ({ property, newlaunchPage, meta }) => {
             </div>
             <div className={styles.heroStatsRow}>
               <span>
-                <i className="fa-solid fa-star" aria-hidden="true" /> {propertyData.length} Active Launches
+                <i className="fa-solid fa-building" aria-hidden="true" /> {propertyData.length} Active Launches
               </span>
               <span>
                 <i className="fa-solid fa-percent" aria-hidden="true" /> 0% Commission
@@ -157,7 +193,7 @@ const Index = ({ property, newlaunchPage, meta }) => {
         </div>
       </header>
 
-      {/* 2. STICKY FILTER & SORT BAR */}
+      {/* 2. STICKY DEVELOPER & BUDGET FILTER BAR */}
       <div className={styles.filterBar}>
         <div className={styles.filterBarInner}>
           <div className={styles.filterPills}>
@@ -174,11 +210,30 @@ const Index = ({ property, newlaunchPage, meta }) => {
           </div>
 
           <div className={styles.filterControls}>
-            <select className={styles.sortSelect} value={sortOrder} onChange={handleSortChange}>
+            <select
+              aria-label="Filter by budget"
+              className={styles.sortSelect}
+              value={budgetTier}
+              onChange={(e) => setBudgetTier(e.target.value)}
+            >
+              {BUDGET_TIERS.map((tier) => (
+                <option key={tier.id} value={tier.id}>
+                  {tier.label}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Sort launches"
+              className={styles.sortSelect}
+              value={sortOrder}
+              onChange={handleSortChange}
+            >
               <option value="">Sort: Latest</option>
               <option value="lowToHigh">Price: Low to High</option>
               <option value="highToLow">Price: High to Low</option>
             </select>
+
             <Link href="/map" className={styles.mapBtn}>
               <i className="fa-solid fa-map-location-dot" aria-hidden="true" />
               <span>Map</span>
@@ -187,12 +242,12 @@ const Index = ({ property, newlaunchPage, meta }) => {
         </div>
       </div>
 
-      {/* 3. FEATURED SPOTLIGHT + DYNAMIC PROJECT GRID */}
+      {/* 3. PREMIERE SPOTLIGHT + EDITORIAL LAUNCH GRID */}
       <main className={styles.contentContainer}>
         {spotlight && (
           <article className={styles.spotlightCard}>
             <div className={styles.spotlightMedia}>
-              <span className={styles.spotlightBadge}>Featured Launch</span>
+              <span className={styles.spotlightBadge}>Premiere Launch</span>
               <Image
                 src={
                   spotlight.thumbnail
@@ -207,9 +262,13 @@ const Index = ({ property, newlaunchPage, meta }) => {
             </div>
 
             <div className={styles.spotlightBody}>
-              <span className={styles.spotlightDev}>
-                {spotlight?.Developer?.name || 'Tier-1 Dubai Developer'} • {spotlight.city || 'Dubai'}
-              </span>
+              <div className={styles.spotlightTopMeta}>
+                <span className={styles.spotlightDev}>
+                  {spotlight?.Developer?.name || 'Tier-1 Dubai Developer'} • {spotlight.city || 'Dubai'}
+                </span>
+                <span className={styles.spotlightIndex}>01</span>
+              </div>
+
               <h2 className={styles.spotlightTitle}>{spotlight.title}</h2>
               <p className={styles.spotlightDesc}>{spotlight.shortDesc}</p>
 
@@ -234,13 +293,28 @@ const Index = ({ property, newlaunchPage, meta }) => {
                   <span className={styles.priceLabel}>Starting From</span>
                   <div className={styles.priceValue}>{formatPrice(spotlight.minAmount)}</div>
                 </div>
-                <Link href={`/properties/${spotlight.slug}`} className={styles.primaryBtn}>
-                  <span>View Project</span>
-                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                </Link>
+
+                <div className={styles.spotlightActions}>
+                  <Link href={`/properties/${spotlight.slug}`} className={styles.primaryBtn}>
+                    <span>View Project</span>
+                    <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact-us" className={styles.ghostBtn}>
+                    Floor Plan
+                  </Link>
+                </div>
               </div>
             </div>
           </article>
+        )}
+
+        {gridProjects.length > 0 && (
+          <div className={styles.gridSectionHeader}>
+            <h2 className={styles.gridSectionTitle}>Curated Developer Releases</h2>
+            <span className={styles.gridSectionCount}>
+              {visibleProjects.length} {visibleProjects.length === 1 ? 'Launch' : 'Launches'}
+            </span>
+          </div>
         )}
 
         <InfiniteScroll
@@ -251,60 +325,90 @@ const Index = ({ property, newlaunchPage, meta }) => {
           style={{ overflow: 'unset' }}
         >
           <div className={styles.projectsGrid}>
-            {gridProjects.map((item, idx) => (
-              <article className={styles.projectCard} key={item.slug || idx}>
-                <div className={styles.cardMedia}>
-                  <span className={styles.cardBadge}>
-                    {Number(item.is_featured) === 1 ? 'Featured Launch' : item?.PCategory?.title || 'Off-Plan'}
-                  </span>
-                  <Image
-                    src={
-                      item.thumbnail
-                        ? imageKitLoader({ src: item.thumbnail, width: 700, quality: 75 })
-                        : '/images/dubai-skyline-bg.jpg'
-                    }
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
-                    className={styles.spotlightImg}
-                  />
-                </div>
-
-                <div className={styles.cardBody}>
-                  <span className={styles.cardDev}>{item?.Developer?.name || 'Dubai Developer'}</span>
-                  <h3 className={styles.cardTitle}>{item.title}</h3>
-                  <div className={styles.cardLoc}>
-                    <i className="fa-solid fa-location-dot" aria-hidden="true" />
-                    <span>{item.city || 'Dubai, UAE'}</span>
-                  </div>
-                  <p className={styles.cardDesc}>{item.shortDesc}</p>
-
-                  {(item.bedroom || item.area) && (
-                    <div className={styles.cardSpecs}>
-                      {item.bedroom && <span>{item.bedroom}</span>}
-                      {item.area && <span>• {item.area}</span>}
+            {gridProjects.map((item, idx) => {
+              const displayNum = String(spotlight ? idx + 2 : idx + 1).padStart(2, '0');
+              return (
+                <article className={styles.projectCard} key={item.slug || idx}>
+                  {item.thumbnail && (
+                    <div className={styles.cardMedia}>
+                      <span className={styles.cardBadge}>
+                        {Number(item.is_featured) === 1 ? 'Featured Launch' : item?.PCategory?.title || 'Off-Plan'}
+                      </span>
+                      <span className={styles.cardNumber}>{displayNum}</span>
+                      <Image
+                        src={imageKitLoader({ src: item.thumbnail, width: 700, quality: 75 })}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
+                        className={styles.spotlightImg}
+                      />
                     </div>
                   )}
 
-                  <div className={styles.cardFooter}>
-                    <div className={styles.cardPrice}>{formatPrice(item.minAmount)}</div>
-                    <Link href={`/properties/${item.slug}`} className={styles.cardLink}>
-                      <span>Explore</span>
-                      <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                    </Link>
+                  <div className={styles.cardBody}>
+                    <span className={styles.cardDev}>{item?.Developer?.name || 'Dubai Developer'}</span>
+                    <h3 className={styles.cardTitle}>{item.title}</h3>
+                    <div className={styles.cardLoc}>
+                      <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                      <span>{item.city || 'Dubai, UAE'}</span>
+                    </div>
+                    <p className={styles.cardDesc}>{item.shortDesc}</p>
+
+                    {(item.bedroom || item.area) && (
+                      <div className={styles.cardSpecs}>
+                        {item.bedroom && <span>{item.bedroom}</span>}
+                        {item.area && <span>• {item.area}</span>}
+                      </div>
+                    )}
+
+                    <div className={styles.cardFooter}>
+                      <div className={styles.cardPrice}>{formatPrice(item.minAmount)}</div>
+                      <Link href={`/properties/${item.slug}`} className={styles.cardLink}>
+                        <span>Explore</span>
+                        <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </InfiniteScroll>
 
         {visibleProjects.length === 0 && (
           <div className="text-center py-5">
-            <h3>No launches found</h3>
-            <p className="text-muted">Try clearing the developer filter or search term.</p>
+            <h3>No launches match your filters</h3>
+            <p className="text-muted">Try resetting the developer or budget filter.</p>
           </div>
         )}
+
+        {/* 4. OFF-PLAN ADVANTAGE STRIP & PRIVATE ALLOCATION CTA */}
+        <section className={styles.advantageSection}>
+          <div className={styles.advantageGrid}>
+            {OFFPLAN_ADVANTAGES.map((adv) => (
+              <div className={styles.advantageCard} key={adv.num}>
+                <span className={styles.advantageNum}>{adv.num}</span>
+                <h3 className={styles.advantageTitle}>{adv.title}</h3>
+                <p className={styles.advantageDesc}>{adv.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.allocationBanner}>
+            <div>
+              <h2 className={styles.allocationTitle}>
+                Request <em>Pre-Launch</em> Unit Allocation
+              </h2>
+              <p className={styles.allocationDesc}>
+                Get early-bird floor plans, payment schedules, and ROI projections before public release.
+              </p>
+            </div>
+            <Link href="/contact-us" className={styles.primaryBtn}>
+              <span>Speak with an Advisor</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
       </main>
     </div>
   );

@@ -1,232 +1,327 @@
-import CommonBanner from '@/components/website/common/CommonBanner';
-import React, { useEffect, useState, useRef } from 'react';
-import styles from '../../styles/property/Property.module.css';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { fetchData, fetchWebsitePage } from '@/config/fetchApi';
-import Website from '../layouts/website';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import Website from '../layouts/website';
+import { fetchData } from '@/config/fetchApi';
+import API_URLS from '@/config/apiconfig';
+import { imageKitLoader } from '@/helper/Helper';
+import FaqSection from '@/components/website/faqs/faqSection';
+import styles from '@/styles/property/RentProperties.module.css';
+
 const LatestBlog = dynamic(() => import('@/components/website/blogs/LatestBlog'));
 const LatestProperty = dynamic(() => import('@/components/website/property/LatestProperty'));
-const ListView = dynamic(() => import('@/components/website/property/ListView'));
-import InfiniteScroll from 'react-infinite-scroll-component';
-import API_URLS from '@/config/apiconfig';
-import FaqSection from '@/components/website/faqs/faqSection';
 
-const Index = ({ property,meta }) => {
-  const { data, total } = property;
-  const limit = 20; // Load a small batch initially
-  const [propertyData, setPropertyData] = useState(data || []);
+const RENT_FAQS = [
+  {
+    title: 'What types of properties are available for rent in Dubai?',
+    content:
+      'We offer luxury waterfront apartments, penthouses, townhouses, and private beachfront villas across prime communities such as Dubai Marina, Downtown Dubai, Palm Jumeirah, and Dubai Hills Estate.',
+  },
+  {
+    title: 'Are rental properties in Dubai furnished or unfurnished?',
+    content:
+      'Both options are available—ranging from turnkey designer furnished residences ready for immediate move-in to unfurnished homes you can customize.',
+  },
+  {
+    title: 'What is the standard lease duration in Dubai?',
+    content:
+      'Standard residential leases are typically 12 months (Ejari registered), with flexible cheque schedules or short-term monthly options in select communities.',
+  },
+  {
+    title: 'Can I schedule a private viewing before signing a lease?',
+    content:
+      'Yes. Our leasing advisors arrange private in-person or live virtual video viewings at your convenience.',
+  },
+];
+
+const formatRent = (amount) => {
+  const num = Number(amount);
+  if (!num || isNaN(num)) return 'Price on Request';
+  return `AED ${num.toLocaleString()}`;
+};
+
+const Index = ({ property, meta }) => {
+  const initialData = useMemo(() => (Array.isArray(property?.data) ? property.data : []), [property?.data]);
+  const limit = 12;
+
+  const [propertyData, setPropertyData] = useState(initialData);
   const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(data.length >= limit);
+  const [hasMore, setHasMore] = useState(initialData.length >= limit);
   const [sortOrder, setSortOrder] = useState('');
   const [searchInput, setSearchInput] = useState('');
+  const [selectedCity, setSelectedCity] = useState('ALL');
 
-   // Fetch Remaining Properties in the Background
-  const fetchMoreProperties = async (nextPage = 1, reset = false) => {
+  const fetchMoreProperties = async (nextPage = 1, reset = false, nextSort = sortOrder, nextSearch = searchInput) => {
     try {
-      // build options for API
       const options = {
-        "PCategory.slug":'rental',
-        minAmount: `!=0`,
+        'PCategory.slug': 'rental',
         status: 1,
-        limit: 8,
-        page: 1,
-        sort: 'id:desc',
-        columns:'title,Developer.name,PCategory.title,property_type,thumbnail,title,slug,shortDesc,minAmount,maxAmount,city,country,agentUser.firstName,agentUser.lastName',
+        page: nextPage,
+        limit,
+        columns:
+          'title,Developer.name,PCategory.title,property_type,thumbnail,slug,shortDesc,minAmount,maxAmount,city,country,is_rental,rental_type,bedroom,area',
       };
 
-      // 🔹 add search filter
-      if (searchInput) {
-        options.search = searchInput;
+      if (nextSearch) {
+        options.search = nextSearch;
         options.searchColumns = 'title,shortDesc';
       }
 
-      // 🔹 add sorting
-      if (sortOrder === 'lowToHigh') {
+      if (nextSort === 'lowToHigh') {
         options.sort = 'minAmount:asc';
-      } else if (sortOrder === 'highToLow') {
+      } else if (nextSort === 'highToLow') {
         options.sort = 'minAmount:desc';
       } else {
-        options.sort = 'id:desc'; // default
+        options.sort = 'id:desc';
       }
 
       const res = await fetchData(API_URLS.PROPERTIES, options);
-      const newData = res.data || [];
+      const newData = res?.data || [];
 
       setPropertyData((prev) => (reset ? newData : [...prev, ...newData]));
       setHasMore(newData.length === limit);
       setPage(nextPage);
     } catch (error) {
-      console.error('Error fetching properties:', error);
+      console.error('Error fetching rental properties:', error);
     }
   };
 
-   // initial load
-   useEffect(() => {
-     fetchMoreProperties();
-   }, []);
- 
-   // 🔹 Handle sorting
-   const shortByPrice = (e) => {
-     const value = e.target.value;
-     setSortOrder(value);
-     fetchMoreProperties(1, true); // reset data
-   };
- 
-   // 🔹 Handle search
-   const SearchKeyPress = (e) => {
-     const value = e.target.value.toLowerCase();
-     setSearchInput(value);
-     fetchMoreProperties(1, true); // reset data
-   };
- 
-   // load more for infinite scroll
-   const loadMore = () => {
-     fetchMoreProperties(page + 1);
-   };
-  const items = [
-    { title: 'What type of property  is available for rent ?', content: "We offer a wide range of luxury rent properties in Dubai, including opulent villas, high-end apartments and upscale penthouses." },
-    { title: 'Are the luxurious properties for rent in Dubai fully furnished ?', content:"Most of them are, however, there are properties for rent available to add your own touch to it"},
-    { title: 'What are these luxury properties located in Dubai ?', content: "Our luxury properties are strategically located in the most prestigious and sought-after areas of Dubai, such as Palm Jumeirah, Dubai Marina, Downtown Dubai and Emirates Hills." },
-    { title: 'What amenities can I expect in a luxury  property on rent ?', content: "Our luxury properties come with a range of exclusive amenities such as private swimming pools, spas, fitness centres, outdoor entertainment areas, concierge services and 24/7 security."},
+  const handleSearch = (e) => {
+    const val = e.target.value;
+    setSearchInput(val);
+    fetchMoreProperties(1, true, sortOrder, val);
+  };
 
-    { title: 'How much does  it cost to rent a luxury  property in Dubai ?', content: "Rental rates for luxury rent properties in Dubai vary depending on location, size, amenities and length of tenancy. Please contact our team for individual pricing information."},
+  const handleSort = (e) => {
+    const val = e.target.value;
+    setSortOrder(val);
+    fetchMoreProperties(1, true, val, searchInput);
+  };
 
-    { title: 'Are  there any additional fees or charges ?', content: "In addition to rent, tenants are usually responsible for utilities, maintenance costs up to a certain amount, and brokerage fees. Our team will be happy to provide you with detailed information about any additional costs associated with the lease"},
+  const cityTabs = useMemo(() => {
+    const cities = Array.from(new Set(propertyData.map((p) => p?.city).filter(Boolean)));
+    return ['ALL', ...cities];
+  }, [propertyData]);
 
-    { title: 'Can i view  the luxury property before making decission ?', content: "Yes, we encourage prospective tenants to make viewing appointments. Our experienced team will be happy to arrange a hassle-free viewing appointment to showcase the property's exquisite features." },
+  const visibleProperties = useMemo(() => {
+    if (selectedCity === 'ALL') return propertyData;
+    return propertyData.filter((p) => p?.city === selectedCity);
+  }, [propertyData, selectedCity]);
 
-    { title: 'How  can I book a luxury property for rent  in Dubai ?', content: "If you would like to book a luxury rent property in Dubai, please contact our dedicated team by phone or email. They will guide you through the rental process and help you secure your dream property."},
-    { title: 'What are these terms for luxury  properties in Dubai ?', content: "The lease term for luxury properties is typically one year. However, we recommend discussing your requirements with our team to find the best solution for you." },
-  ];
   return (
-    <>
-      <CommonBanner title="Rent Properties in Dubai" meta={meta}/>
-      {propertyData.length > 0 ?
-      <div className="container">
-        <div className="row py-3">
-          <div className="col-md-7">
-            <h4>Advance Information</h4>
-            <p>About {total} results</p>
+    <div className={styles.pageWrapper}>
+      {/* 1. COMPACT MIDNIGHT-NAVY SKYLINE HERO */}
+      <header className={styles.heroSection}>
+        <div className={styles.heroBg}>
+          <Image
+            src="/images/dubai-skyline-bg.jpg"
+            alt="Rent Properties in Dubai"
+            fill
+            priority
+            sizes="100vw"
+            className={styles.heroImg}
+          />
+          <div className={styles.heroOverlay} />
+        </div>
+
+        <div className={styles.heroInner}>
+          <div className={styles.heroLeft}>
+            <span className={styles.eyebrow}>Dubai Luxury Leasing</span>
+            <h1 className={styles.mainTitle}>
+              Rent Properties in <em>Dubai</em>
+            </h1>
+            <p className={styles.heroDesc}>
+              Verified apartments, penthouses, and beachfront villas available for annual and flexible leasing
+              across Dubai&apos;s prime communities.
+            </p>
           </div>
-          <div className="col-md-5">
-            <div className={styles.filter}>
-              <ul>
-                <li>
-                  <input
-                    type="text"
-                    name="search"
-                    placeholder="🔍 Search Property"
-                    className="form-control search_bar"
-                    value={searchInput}
-                    onChange={SearchKeyPress}
-                  />
-                </li>
-                <li>
-                  <select className="form-control" value={sortOrder} onChange={shortByPrice}>
-                    <option>Sort By Price</option>
-                    <option value="lowToHigh">Price: Low to High</option>
-                    <option value="highToLow">Price: High to Low</option>
-                  </select>
-                </li>
-                <li>
-                  <Link href={`/map`}>
-                    <i className="fas fa-map"></i> Map
-                  </Link>
-                </li>
-              </ul>
+
+          <div className={styles.heroRight}>
+            <div className={styles.searchBox}>
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <input
+                type="text"
+                className={styles.searchInput}
+                placeholder="Search Marina, Downtown, Villa..."
+                value={searchInput}
+                onChange={handleSearch}
+              />
+            </div>
+            <div className={styles.heroStatsRow}>
+              <span>
+                <i className="fa-solid fa-key" aria-hidden="true" /> {propertyData.length} Available Rentals
+              </span>
+              <span>
+                <i className="fa-solid fa-file-contract" aria-hidden="true" /> Ejari Registered
+              </span>
+              <span>
+                <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Verified Listings
+              </span>
             </div>
           </div>
         </div>
-        <div className="row">
-          <div className="col-md-9">
-            <InfiniteScroll
-              dataLength={propertyData.length}
-              next={loadMore}
-              hasMore={hasMore}
-              loader={<h4>Loading...</h4>}
-              style={{ height: 'unset', overflow: 'unset' }}
-              className="row"
-            >
-              {propertyData.map((item, i) => (
-                <div key={i} className="mb-4">
-                  <ListView item={item} tag={true} />
-                </div>
-              ))}
-            </InfiniteScroll>
+      </header>
+
+      {/* 2. STICKY FILTER & SORT BAR */}
+      <div className={styles.filterBar}>
+        <div className={styles.filterBarInner}>
+          <div className={styles.filterPills}>
+            {cityTabs.map((city) => (
+              <button
+                key={city}
+                type="button"
+                onClick={() => setSelectedCity(city)}
+                className={`${styles.filterBtn} ${selectedCity === city ? styles.filterBtnActive : ''}`}
+              >
+                {city === 'ALL' ? 'All Communities' : city}
+              </button>
+            ))}
           </div>
-          <div className="col-md-3">
-            <div className={`${styles.left_card}`}>
-              <h2><b>{`FAQs about Luxury Rent properties in dubai`}</b></h2>
-                <div className="my-4 accordion">
-                {items && items.map((item, index) => (
-                  <FaqSection  title={item.title} content={item.content} count={index}  key={index}/>
+
+          <div className={styles.filterControls}>
+            <select className={styles.sortSelect} value={sortOrder} onChange={handleSort}>
+              <option value="">Sort: Latest</option>
+              <option value="lowToHigh">Rent: Low to High</option>
+              <option value="highToLow">Rent: High to Low</option>
+            </select>
+            <Link href="/map" className={styles.mapBtn}>
+              <i className="fa-solid fa-map-location-dot" aria-hidden="true" />
+              <span>Map</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. DYNAMIC RENTAL PROJECTS GRID + FAQ SIDEBAR */}
+      <main className={styles.contentContainer}>
+        {visibleProperties.length > 0 ? (
+          <InfiniteScroll
+            dataLength={propertyData.length}
+            next={() => fetchMoreProperties(page + 1)}
+            hasMore={hasMore}
+            loader={<div className="text-center py-4 text-muted">Loading more rentals...</div>}
+            style={{ overflow: 'unset' }}
+          >
+            <div className={styles.projectsGrid}>
+              {visibleProperties.map((item, idx) => (
+                <article className={styles.projectCard} key={item.slug || idx}>
+                  {item.thumbnail && (
+                    <div className={styles.cardMedia}>
+                      <span className={styles.cardBadge}>
+                        {item.rental_type ? `For Rent • ${item.rental_type}` : 'For Rent'}
+                      </span>
+                      <Image
+                        src={imageKitLoader({ src: item.thumbnail, width: 700, quality: 75 })}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
+                        className={styles.cardImg}
+                      />
+                    </div>
+                  )}
+
+                  <div className={styles.cardBody}>
+                    <span className={styles.cardDev}>{item?.Developer?.name || 'Verified Listing'}</span>
+                    <h2 className={styles.cardTitle}>{item.title}</h2>
+                    <div className={styles.cardLoc}>
+                      <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                      <span>{item.city || 'Dubai, UAE'}</span>
+                    </div>
+                    <p className={styles.cardDesc}>{item.shortDesc}</p>
+
+                    {(item.bedroom || item.area) && (
+                      <div className={styles.cardSpecs}>
+                        {item.bedroom && <span>{item.bedroom}</span>}
+                        {item.area && <span>• {item.area}</span>}
+                      </div>
+                    )}
+
+                    <div className={styles.cardFooter}>
+                      <div className={styles.cardPrice}>
+                        {formatRent(item.minAmount)}{' '}
+                        <span className={styles.cardPricePeriod}>
+                          / {item.rental_type || 'Yearly'}
+                        </span>
+                      </div>
+                      <Link href={`/properties/${item.slug}`} className={styles.cardLink}>
+                        <span>View</span>
+                        <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </InfiniteScroll>
+        ) : (
+          <div className="text-center py-5">
+            <h3>No rental properties found</h3>
+            <p className="text-muted">Try clearing the community filter or search keyword.</p>
+          </div>
+        )}
+
+        {/* FAQs + Editorial Sidebar */}
+        <section className={styles.lowerSection}>
+          <div className="row g-4">
+            <div className="col-lg-8">
+              <h2 className={styles.faqTitle}>Dubai Rental Guide &amp; FAQs</h2>
+              <div className="accordion">
+                {RENT_FAQS.map((item, index) => (
+                  <FaqSection title={item.title} content={item.content} count={index} key={index} />
                 ))}
               </div>
-              <LatestBlog />
-              <LatestProperty />
+            </div>
+            <div className="col-lg-4">
+              <div className={styles.sidebarCard}>
+                <LatestBlog />
+              </div>
+              <div className={styles.sidebarCard}>
+                <LatestProperty />
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      : 
-      <>
-      <div className='container py-5'>
-        <div className='row'>
-          <div className='col-md-9'>
-          <h2><b>{`FAQs about Luxury Rent properties in dubai`}</b></h2>
-              <div className="my-4 accordion">
-              {items && items.map((item, index) => (
-                <FaqSection  title={item.title} content={item.content} count={index}  key={index}/>
-              ))}
-          </div>
-          </div>
-          <div className='col-md-3'>
-            <div className={`${styles.left_card}`}>
-              <LatestBlog/>
-              <LatestProperty/>
-            </div>
-          </div>
-         
-        </div>
-      </div>
-      </>
-      }
-    </>
+        </section>
+      </main>
+    </div>
   );
 };
 
-
 export default Index;
 
-// Layout Configuration
 Index.getLayout = function getLayout(page) {
-  const  {props} = page;
+  const { props } = page;
   return <Website meta={props.meta}>{page}</Website>;
 };
 
-// Fetch Static Data for SSR
 export const getStaticProps = async () => {
   try {
     const options = {
-      "PCategory.slug":'rental',
-      minAmount: `!=0`,
+      'PCategory.slug': 'rental',
       status: 1,
-      limit: 8,
+      limit: 12,
       page: 1,
       sort: 'id:desc',
-      columns:'title,Developer.name,PCategory.title,property_type,thumbnail,title,slug,shortDesc,minAmount,maxAmount,city,country,agentUser.firstName,agentUser.lastName',
+      columns:
+        'title,Developer.name,PCategory.title,property_type,thumbnail,slug,shortDesc,minAmount,maxAmount,city,country,is_rental,rental_type,bedroom,area',
     };
-    const property = await fetchData(API_URLS.PROPERTIES, options);
-    const meta = await fetchData(API_URLS.META,{slug:'rent-properties-in-dubai',columns: 'title,description,thumbnail,slug'});
+    const [property, meta] = await Promise.all([
+      fetchData(API_URLS.PROPERTIES, options).catch(() => ({ total: 0, data: [] })),
+      fetchData(API_URLS.META, {
+        slug: 'rent-properties-in-dubai',
+        columns: 'title,description,thumbnail,slug',
+      }).catch(() => ({ data: [] })),
+    ]);
+
     return {
-      props: { 
-        property: property?.total > 0 ? property : { data: [], total: 0 }, 
-        meta: meta?.data?.[0] || null
+      props: {
+        property: property?.total > 0 ? property : { data: [], total: 0 },
+        meta: meta?.data?.[0] || null,
       },
       revalidate: 3600,
     };
   } catch (error) {
-    return { props: { property: { data: [], total: 0 },meta:[]}, revalidate: 10 };
+    return { props: { property: { data: [], total: 0 }, meta: null }, revalidate: 10 };
   }
 };

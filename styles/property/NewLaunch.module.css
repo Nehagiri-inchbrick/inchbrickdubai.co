@@ -15,12 +15,12 @@
   overflow-x: clip;
 }
 
-/* 1. COMPACT MIDNIGHT-NAVY SKYLINE HERO */
+/* 1. MIDNIGHT-NAVY SKYLINE HERO */
 .heroSection {
   position: relative;
   background: var(--navy);
   color: #f5f2eb;
-  padding: 112px 0 38px;
+  padding: 112px 0 42px;
   margin-top: -85px;
   overflow: hidden;
   border-bottom: 1px solid rgba(216, 181, 128, 0.25);
@@ -36,7 +36,7 @@
 .heroImg {
   object-fit: cover;
   object-position: center 42%;
-  filter: brightness(0.65) contrast(1.06);
+  filter: brightness(0.6) contrast(1.06);
 }
 
 .heroOverlay {
@@ -44,7 +44,7 @@
   inset: 0;
   background:
     radial-gradient(circle at 22% 28%, rgba(184, 139, 60, 0.22) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(11, 17, 28, 0.74) 0%, rgba(11, 17, 28, 0.9) 70%, rgba(11, 17, 28, 0.98) 100%);
+    linear-gradient(180deg, rgba(11, 17, 28, 0.74) 0%, rgba(11, 17, 28, 0.92) 70%, rgba(11, 17, 28, 0.98) 100%);
   z-index: 1;
 }
 
@@ -75,15 +75,11 @@
   margin-bottom: 10px;
 }
 
-.eyebrowDot {
-  display: none;
-}
-
 .mainTitle {
   font-family: var(--serif);
-  font-size: clamp(32px, 4.2vw, 52px);
+  font-size: clamp(32px, 4.2vw, 54px);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.05;
   color: #f5f2eb;
   margin: 0 0 10px;
 }
@@ -97,7 +93,7 @@
 .heroDesc {
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(245, 242, 235, 0.74);
+  color: rgba(245, 242, 235, 0.76);
   margin: 0;
 }
 
@@ -144,7 +140,7 @@
   gap: 16px;
   flex-wrap: wrap;
   font-size: 11.5px;
-  color: rgba(245, 242, 235, 0.72);
+  color: rgba(245, 242, 235, 0.74);
 }
 
 .heroStatsRow span {
@@ -157,10 +153,10 @@
   color: var(--gold-light);
 }
 
-/* 2. STICKY FILTER & SORT BAR */
+/* 2. STICKY FILTER & BUDGET BAR */
 .filterBar {
-  background: rgba(252, 250, 245, 0.95);
-  backdrop-filter: blur(12px);
+  background: rgba(252, 250, 245, 0.96);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(15, 27, 36, 0.08);
   position: sticky;
   top: 70px;
@@ -218,6 +214,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .sortSelect {
@@ -250,52 +247,74 @@
 .contentContainer {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 36px 20px 70px;
+  padding: 36px 20px 72px;
 }
 
-/* Spotlight Featured Launch */
+/* Premiere Dark Architectural Spotlight Card */
 .spotlightCard {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  background: #fff;
-  border: 1px solid rgba(184, 139, 60, 0.28);
+  background: var(--navy);
+  color: #f5f2eb;
+  border: 1px solid rgba(216, 181, 128, 0.3);
   border-radius: 0;
   overflow: hidden;
-  margin-bottom: 32px;
-  box-shadow: 0 16px 40px rgba(15, 27, 36, 0.06);
+  margin-bottom: 36px;
+  box-shadow: 0 22px 48px rgba(11, 17, 28, 0.14);
 }
 
 .spotlightMedia {
   position: relative;
-  min-height: 320px;
-  background: var(--navy);
+  min-height: 360px;
+  background: #070b12;
+  overflow: hidden;
 }
 
 .spotlightImg {
   object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.spotlightCard:hover .spotlightImg,
+.projectCard:hover .spotlightImg {
+  transform: scale(1.04);
 }
 
 .spotlightBadge {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
   z-index: 2;
-  background: #0b111c;
-  color: var(--gold-light);
+  background: var(--gold);
+  color: #0b111c;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
-  padding: 5px 10px;
+  letter-spacing: 1.5px;
+  padding: 5px 12px;
   border-radius: 2px;
 }
 
 .spotlightBody {
-  padding: 30px 32px;
+  padding: 34px 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
+}
+
+.spotlightTopMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.spotlightIndex {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--gold-light);
 }
 
 .spotlightDev {
@@ -303,22 +322,22 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #9e752f;
+  color: var(--gold-light);
 }
 
 .spotlightTitle {
   font-family: var(--serif);
-  font-size: clamp(26px, 2.5vw, 34px);
+  font-size: clamp(28px, 2.7vw, 38px);
   font-weight: 600;
-  color: var(--ink);
+  color: #f5f2eb;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .spotlightDesc {
   font-size: 14px;
-  line-height: 1.65;
-  color: #4b4b57;
+  line-height: 1.68;
+  color: rgba(245, 242, 235, 0.76);
   margin: 0;
 }
 
@@ -326,21 +345,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
-  padding: 12px 0;
-  border-top: 1px solid rgba(15, 27, 36, 0.08);
-  border-bottom: 1px solid rgba(15, 27, 36, 0.08);
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12.5px;
-  color: #2f2f38;
+  color: rgba(245, 242, 235, 0.88);
 }
 
 .specStrip span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .specStrip i {
-  color: var(--gold);
+  color: var(--gold-light);
 }
 
 .spotlightFooter {
@@ -354,24 +373,31 @@
 
 .priceValue {
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
-  color: #9e752f;
+  color: var(--gold-light);
   line-height: 1;
 }
 
 .priceLabel {
-  font-size: 11px;
-  color: #6b6b76;
+  font-size: 10.5px;
+  color: rgba(245, 242, 235, 0.58);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.spotlightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .primaryBtn {
-  background: var(--navy);
-  color: #f5f2eb !important;
+  background: var(--gold);
+  color: #0b111c !important;
   font-size: 12.5px;
   font-weight: 600;
   padding: 11px 22px;
@@ -380,29 +406,71 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.25s ease;
+  transition: background 0.2s ease;
 }
 
 .primaryBtn:hover {
-  background: var(--gold);
-  color: #0b111c !important;
+  background: var(--gold-light);
+}
+
+.ghostBtn {
+  border: 1px solid rgba(216, 181, 128, 0.4);
+  color: #f5f2eb !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 11px 18px;
+  border-radius: 3px;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease;
+}
+
+.ghostBtn:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light) !important;
+}
+
+/* Section Subheader */
+.gridSectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6e0d4;
+}
+
+.gridSectionTitle {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.gridSectionCount {
+  font-size: 12px;
+  font-weight: 600;
+  color: #777368;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 /* Project Cards Grid */
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .projectCard {
   background: #fff;
-  border: 1px solid rgba(184, 139, 60, 0.2);
+  border: 1px solid #e6e0d4;
   border-radius: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .projectCard:hover {
@@ -413,8 +481,9 @@
 
 .cardMedia {
   position: relative;
-  height: 220px;
+  height: 230px;
   background: var(--navy);
+  overflow: hidden;
 }
 
 .cardBadge {
@@ -422,7 +491,7 @@
   top: 12px;
   left: 12px;
   z-index: 2;
-  background: rgba(11, 17, 28, 0.88);
+  background: rgba(11, 17, 28, 0.9);
   color: var(--gold-light);
   font-size: 10px;
   font-weight: 600;
@@ -432,8 +501,20 @@
   border-radius: 2px;
 }
 
+.cardNumber {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  z-index: 2;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
 .cardBody {
-  padding: 18px 20px 20px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -450,11 +531,11 @@
 
 .cardTitle {
   font-family: var(--serif);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--ink);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .cardLoc {
@@ -500,7 +581,7 @@
 
 .cardPrice {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 600;
   color: #9e752f;
 }
@@ -519,12 +600,90 @@
   color: var(--gold) !important;
 }
 
+/* 4. OFF-PLAN ADVANTAGE STRIP */
+.advantageSection {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid #e6e0d4;
+}
+
+.advantageGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.advantageCard {
+  background: #fff;
+  border: 1px solid #e6e0d4;
+  border-top: 3px solid var(--gold);
+  padding: 20px;
+}
+
+.advantageNum {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9e752f;
+  margin-bottom: 6px;
+}
+
+.advantageTitle {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.advantageDesc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5e5a50;
+  margin: 0;
+}
+
+.allocationBanner {
+  background: var(--navy);
+  color: #f5f2eb;
+  padding: 34px 38px;
+  border: 1px solid rgba(216, 181, 128, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.allocationTitle {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.allocationTitle em {
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.allocationDesc {
+  font-size: 14px;
+  color: rgba(245, 242, 235, 0.74);
+  margin: 0;
+}
+
 @media (max-width: 991px) {
   .spotlightCard {
     grid-template-columns: 1fr;
   }
   .projectsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .advantageGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -535,11 +694,13 @@
   .filterBar {
     top: 60px;
   }
-  .projectsGrid {
+  .projectsGrid,
+  .advantageGrid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .spotlightBody {
-    padding: 20px;
+  .spotlightBody,
+  .allocationBanner {
+    padding: 22px 18px;
   }
 }
